@@ -1,0 +1,9 @@
+preview
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+SOURCES.md
+node_modules
+.wrangler
