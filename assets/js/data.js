@@ -51,14 +51,49 @@ window.NF = {
     img: 'building-new.jpg'
   },
 
+  /* Official social accounts (Instagram bios + TikTok profiles, Dec 2026) */
+  socials: [
+    { net: 'Instagram', handle: 'novafit.premium', url: 'https://www.instagram.com/novafit.premium/', who: 'Premium Doble Vía' },
+    { net: 'Instagram', handle: 'novafitpremiumsantosdumont', url: 'https://www.instagram.com/novafitpremiumsantosdumont/', who: 'Premium Santos Dumont' },
+    { net: 'Instagram', handle: 'novafit_moscu', url: 'https://www.instagram.com/novafit_moscu/', who: 'Moscú' },
+    { net: 'Instagram', handle: 'novafit.plan3k', url: 'https://www.instagram.com/novafit.plan3k/', who: 'Plan 3000' },
+    { net: 'TikTok', handle: 'novafit.premium', url: 'https://www.tiktok.com/@novafit.premium', who: 'Premium Doble Vía' },
+    { net: 'TikTok', handle: 'novafit.premium.s', url: 'https://www.tiktok.com/@novafit.premium.s', who: 'Premium Santos Dumont' },
+    { net: 'Facebook', handle: 'NovaFit Premium', url: 'https://www.facebook.com/novafit.premium.gimnasio/', who: 'Página oficial' }
+  ],
+
+  /* d = short line; long/focus/for/bring describe the discipline in general terms (not NovaFit-specific claims). */
   disciplines: [
-    { n: 'CrossFit', d: 'Circuitos de alta intensidad con barra, kettlebell y peso corporal.', img: 'athlete-pullup.jpg' },
-    { n: 'Funcional', d: 'Fuerza, movilidad y resistencia para el movimiento de todos los días.', img: 'athlete-cable.jpg' },
-    { n: 'Zumba', d: 'Cardio al ritmo de la música, en turnos de mañana, tarde y noche.', img: 'coach-pink.jpg' },
-    { n: 'Bailoterapia', d: 'Baile para soltar el estrés y quemar calorías sin darte cuenta.', img: 'coach-white.jpg' },
-    { n: 'Calistenia', d: 'Dominá tu propio peso: dominadas, fondos, control y técnica.', img: 'gym-floor.jpg' },
-    { n: 'Kick boxing / Boxeo', d: 'Golpeo, desplazamiento y acondicionamiento de contacto.', img: 'coach-grey.jpg' },
-    { n: 'Aeróbicos', d: 'La clase clásica para mover el cuerpo y subir pulsaciones.', img: 'interior.jpg' }
+    { id: 'crossfit', n: 'CrossFit', d: 'Circuitos de alta intensidad con barra, kettlebell y peso corporal.', img: 'athlete-pullup.jpg', lvl: 5,
+      long: 'Entrenamientos cortos y exigentes que combinan levantamientos, gimnásticos y cardio. Cada sesión es distinta y se trabaja en grupo, contra el reloj.',
+      focus: ['Fuerza', 'Potencia', 'Resistencia'], for: 'Quien busca un desafío diario y ver progreso medible.', bring: 'Zapatillas firmes, toalla y agua.' },
+    { id: 'funcional', n: 'Funcional', d: 'Fuerza, movilidad y resistencia para el movimiento de todos los días.', img: 'athlete-cable.jpg', lvl: 3,
+      long: 'Ejercicios que imitan los movimientos del día a día: empujar, tirar, agacharse, girar. Mejora la postura y la coordinación sin necesidad de experiencia previa.',
+      focus: ['Movilidad', 'Core', 'Coordinación'], for: 'Quien empieza o vuelve a entrenar y quiere una base sólida.', bring: 'Ropa cómoda, toalla y agua.' },
+    { id: 'zumba', n: 'Zumba', d: 'Cardio al ritmo de la música, en turnos de mañana, tarde y noche.', img: 'coach-pink.jpg', lvl: 3,
+      long: 'Coreografías simples sobre ritmos latinos y urbanos. Una hora que se pasa volando mientras subís pulsaciones.',
+      focus: ['Cardio', 'Ritmo', 'Energía'], for: 'Quien quiere quemar calorías divirtiéndose.', bring: 'Zapatillas livianas y agua.' },
+    { id: 'bailoterapia', n: 'Bailoterapia', d: 'Baile para soltar el estrés y quemar calorías sin darte cuenta.', img: 'coach-white.jpg', lvl: 2,
+      long: 'Baile guiado de intensidad moderada, pensado para disfrutar, liberar tensión y moverse sin presión.',
+      focus: ['Cardio suave', 'Bienestar', 'Coordinación'], for: 'Cualquier edad y nivel.', bring: 'Ropa cómoda y agua.' },
+    { id: 'calistenia', n: 'Calistenia', d: 'Dominá tu propio peso: dominadas, fondos, control y técnica.', img: 'team.jpg', lvl: 4,
+      long: 'Progresiones con el peso del cuerpo: dominadas, fondos, flexiones y trabajo de core, avanzando paso a paso en técnica y control.',
+      focus: ['Fuerza relativa', 'Control', 'Técnica'], for: 'Quien quiere fuerza real sin depender de máquinas.', bring: 'Ropa que permita moverte y agua.' },
+    { id: 'boxeo', n: 'Kick boxing / Boxeo', d: 'Golpeo, desplazamiento y acondicionamiento de contacto.', img: 'coach-grey.jpg', lvl: 4,
+      long: 'Técnica de golpes, guardia y desplazamiento combinada con acondicionamiento. Descarga total de estrés.',
+      focus: ['Técnica', 'Reflejos', 'Cardio'], for: 'Quien busca disciplina, confianza y mucha energía.', bring: 'Vendas o guantes si tenés, toalla y agua.' },
+    { id: 'aerobicos', n: 'Aeróbicos', d: 'La clase clásica para mover el cuerpo y subir pulsaciones.', img: 'gym-floor.jpg', lvl: 2,
+      long: 'Secuencias aeróbicas guiadas, de ritmo constante, para mejorar la capacidad cardiovascular y tonificar.',
+      focus: ['Cardio', 'Tonificación', 'Resistencia'], for: 'Quien quiere una rutina de cardio constante y guiada.', bring: 'Zapatillas, toalla y agua.' }
+  ],
+
+  faq: [
+    { q: '¿Qué incluye cada plan?', a: 'Todos los planes por periodo incluyen aparatos, cardio y una disciplina a elección.' },
+    { q: '¿Puedo entrenar en cualquier sucursal?', a: 'Con el Plan Meganova (350 Bs) tenés acceso a todas las sucursales NovaFit. Los demás planes son para la sucursal donde te inscribís.' },
+    { q: '¿Puedo ir un solo día?', a: 'Sí: el pase diario cuesta 50 Bs e incluye 1 ingreso al día.' },
+    { q: '¿Los precios son iguales en todas las sedes?', a: 'Los precios publicados son de Premium Doble Vía. Pueden variar según la sucursal y las promociones vigentes: confirmalos por WhatsApp.' },
+    { q: '¿Cómo me inscribo?', a: 'Escribí al WhatsApp de tu sucursal o usá el formulario de reserva: armamos tu mensaje y lo enviás en un toque.' },
+    { q: '¿A qué hora abren?', a: 'Las sucursales con horario publicado abren de lunes a viernes de 05:00 a 23:00. Sábados y domingos varían por sede.' }
   ],
 
   /* Premium Doble Vía class schedule (official flyer, Oct 2026) */

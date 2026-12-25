@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planes y precios · NovaFit Santa Cruz</title>
+<meta name="description" content="Planes NovaFit desde 50 Bs: diario, semanal, mensual, trimestral, semestral, anual, planes con amigos y Plan Meganova para todas las sucursales.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Planes y precios · NovaFit">
+<meta property="og:description" content="Planes NovaFit desde 50 Bs: diario, semanal, mensual, trimestral, semestral, anual, planes con amigos y Plan Meganova para todas las sucursales.">
+<meta property="og:image" content="assets/img/building-new.jpg">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="planes">
+<main id="main">
+<section class="phero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><span>Planes</span></nav>
+    <div class="phero-row">
+      <div><h1 data-split>Planes</h1><p class="lead" data-reveal>Todos los planes por periodo incluyen aparatos, cardio y una disciplina a elección. Elegí el tuyo y te lo confirmamos por WhatsApp.</p></div>
+      <div class="phero-stats"><div><b><small style="font-size:.45em">Bs</small><span data-count="50">50</span></b><span>pase diario</span></div><div><b><small style="font-size:.45em">Bs</small><span data-count="290">290</span></b><span>mensual</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="plans wrap">
+  <div class="toggle" id="planToggle" role="tablist" aria-label="Tipo de plan">
+    <button role="tab" aria-selected="true" data-v="solo">Individual</button>
+    <button role="tab" aria-selected="false" data-v="group">Con amigos</button>
+    <i class="toggle-pill"></i>
+  </div>
+  <div class="plans-body">
+    <div class="plan-grid" id="planGrid"></div>
+    <aside class="mega-wrap">
+      <div class="mega tilt" data-reveal="scale">
+        <div class="mega-sheen"></div>
+        <div class="mega-top"><img src="assets/img/logo.jpg" alt=""><span>Todas las sucursales</span></div>
+        <h3>Plan Meganova</h3>
+        <div class="mega-price"><small>Bs</small><b>350</b><span>/mes</span></div>
+        <p>Aparatos, cardio, una disciplina a elección y acceso a <b>todas las sucursales NovaFit</b>.</p>
+        <a class="btn btn-dark magnetic" href="reservar.html?plan=Plan%20Meganova"><span>Quiero Meganova</span></a>
+      </div>
+    </aside>
+  </div>
+  <div class="calc" data-reveal>
+    <div>
+      <h3>¿Cuánto tiempo vas a entrenar?</h3>
+      <p>Mové la barra y te mostramos la combinación de planes que más te conviene.</p>
+      <input class="range" id="calcRange" type="range" min="1" max="12" value="6" aria-label="Meses de entrenamiento">
+      <span class="range-val" id="calcVal"></span>
+    </div>
+    <div class="calc-out" id="calcOut" aria-live="polite"></div>
+  </div>
+  <p class="fine">Precios publicados por NovaFit Premium Doble Vía. Pueden variar según la sucursal y las promociones vigentes: confirmalos por WhatsApp antes de inscribirte.</p>
+</section>
+<section class="faq wrap">
+  <div class="split-head"><h2 class="section-title">Preguntas</h2><p>Lo que más nos consultan. ¿Otra duda? Escribile a Nova en el chat.</p></div>
+  <div class="faq-list" id="faqList" data-stagger></div>
+</section>
+<section class="band"><div class="wrap"><h2 data-split>Tu plan, tu sede,<br>tu ritmo.</h2><a class="btn btn-dark magnetic" href="reservar.html?goal=plan"><span>Inscribirme por WhatsApp</span></a></div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/booking.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/chat.js"></script>
+</body>
+</html>

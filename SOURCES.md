@@ -14,12 +14,17 @@ Scraped December 2026 with Firecrawl. Nothing on the site is invented; anything 
 | Google Maps links per branch | Each branch's "Bienvenido" post |
 | Express Santos Dumont and Express Alto San Pedro names and storefront photos | @novafit.premium "Nos mudamos" carousel (1 Aug 2026) |
 | New Doble Vía building and address (5to–6to anillo, near Mall Ventura Sur) | Same carousel, slide 4 |
+| TikTok @novafit.premium and @novafit.premium.s (Santos Dumont) | TikTok profiles (bios give the branch address and WhatsApp) |
 | Email novafitcentral@gmail.com | Facebook page "NovaFit Premium - Gimnasio" |
 | Community moments (Christmas dinner, Zumba Benéfica, vacation boxing/MMA, Expo Fitness 2026) | Recent posts on the branch Instagram accounts |
 
 All photos and the logo are cropped from Nova Fit's own posts (assets/img).
 
+## Written by us, not by NovaFit
+- Discipline detail copy (intensity, "ideal para", "qué llevar") describes each discipline in general terms; it is not a NovaFit claim. Have the client review it.
+
 ## To confirm with the client before launch
+- Which days the Doble Vía class schedule applies (the home page "Hoy en NovaFit" lists the next classes by time only).
 - Doble Vía: the Aug 2026 post announces a move to 5to–6to anillo, but the current bio and Oct 2026 post still give 3er anillo / Plaza Oruro. The site shows the current one and lists the new building as "Nueva ubicación".
 - The flyer says seven branches; six are named publicly. Confirm the seventh.
 - Prices are Doble Vía's; other branches may differ (the site says so).
