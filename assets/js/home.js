@@ -69,85 +69,10 @@ function renderBranches() {
 
 $('#moments').innerHTML = D.moments.map(m => `<li><time>${esc(m.date)}</time><div><b>${esc(m.t)}</b><span>${esc(m.d)}</span></div></li>`).join('');
 
-function heroBadge() {
-  const withH = D.branches.filter(b => b.hours), open = withH.filter(b => status(b).open).length, el = $('#openBadge');
-  el.classList.toggle('on', open > 0);
-  el.querySelector('span').textContent = open ? `${open} de ${withH.length} sucursales abiertas ahora` : 'Abrimos de lunes a viernes a las 05:00';
-}
-renderToday(); renderBranches(); heroBadge();
-setInterval(() => { renderToday(); heroBadge(); }, 60000);
-
-/* ---------- Hero arcs canvas ---------- */
-const cv = $('#arcs'), cx = cv.getContext('2d');
-let W, H, mx = .5, my = .5, t0 = 0;
-function size() { const r = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); }
-size(); addEventListener('resize', size);
-addEventListener('pointermove', e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; });
-const arcs = [
-  { x: .92, y: .15, r: .55, w: .11, a: 2.2, s: .05, o: .9 },
-  { x: .05, y: 1.05, r: .42, w: .07, a: 4.9, s: -.07, o: .55 },
-  { x: .7, y: .95, r: .3, w: .015, a: 1, s: .12, o: .5 }
-];
-let heroVisible = true;
-ScrollTrigger.create({ trigger: '#hero', start: 'top bottom', end: 'bottom top', onToggle: s => heroVisible = s.isActive });
-function draw(t) {
-  requestAnimationFrame(draw);
-  if (!heroVisible) return;
-  const dt = reduce ? 0 : Math.min(.05, (t - t0) / 1000); t0 = t;
-  cx.clearRect(0, 0, W, H);
-  const m = Math.max(W, H);
-  arcs.forEach((a, i) => {
-    a.a += a.s * dt;
-    const px = (a.x + (mx - .5) * .04 * (i + 1)) * W, py = (a.y + (my - .5) * .04 * (i + 1)) * H;
-    const g = cx.createLinearGradient(px - a.r * m, py, px + a.r * m, py);
-    g.addColorStop(0, `rgba(246,181,0,${a.o})`); g.addColorStop(1, `rgba(185,134,0,${a.o * .4})`);
-    cx.strokeStyle = g; cx.lineWidth = a.w * m * .5; cx.lineCap = 'round';
-    cx.beginPath(); cx.arc(px, py, a.r * m * .6, a.a, a.a + Math.PI * .9); cx.stroke();
-  });
-}
-requestAnimationFrame(t => { t0 = t; draw(t); });
-
-/* ---------- Preloader → intro ---------- */
-function intro() {
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' })
-    .set('#loader', { display: 'none' })
-    .from('.hero-title .split', { yPercent: 115, rotate: 4, duration: 1.2, stagger: .09 }, '-=.45')
-    .from('.reveal-up', { y: 30, opacity: 0, duration: 1, stagger: .1 }, '-=.9')
-    .from('.c-mid', { y: 160, rotateX: 35, opacity: 0, duration: 1.4 }, '-=1.2')
-    .from('.c-left', { x: 120, rotate: 0, opacity: 0, duration: 1.3 }, '-=1.1')
-    .from('.c-right', { x: -120, rotate: 0, opacity: 0, duration: 1.3 }, '<')
-    .from('.badge-open', { y: 20, opacity: 0, duration: .8 }, '-=.8')
-    .from('.hero-stats > div', { y: 30, opacity: 0, stagger: .08, duration: .9 }, '-=1')
-    .from('.wordmark span', { yPercent: 60, opacity: 0, duration: 1.6 }, '-=1.4')
-    .from('.scroll-cue', { opacity: 0, duration: .6 }, '-=.8');
-  $$('[data-hcount]').forEach(el => {
-    const o = { v: 0 }; tl.to(o, { v: +el.dataset.hcount, duration: 1.6, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) }, 1.2);
-  });
-}
-const loader = $('#loader');
-if (reduce) { loader && loader.remove(); }
-else if (sessionStorage.getItem('nf-seen')) { loader.style.display = 'none'; gsap.set('#loader', { display: 'none' }); requestAnimationFrame(() => { const tl = intro; tl(); }); }
-else {
-  sessionStorage.setItem('nf-seen', 1);
-  const o = { v: 0 }, circ = $('.loader-ring circle');
-  gsap.to(o, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => { $('#loadNum').textContent = Math.round(o.v); circ.style.strokeDashoffset = 340 - 3.4 * o.v; }, onComplete: intro });
-}
+renderToday(); renderBranches();
+setInterval(renderToday, 60000);
 
 if (!reduce) {
-  // hero pointer parallax
-  const cards = $$('.card3d');
-  if (fine) $('#hero').addEventListener('pointermove', e => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    cards.forEach(c => { const d = +c.dataset.depth; gsap.to(c, { rotateY: x * 18 * d, rotateX: -y * 14 * d, x: x * 30 * d, y: y * 20 * d, duration: .9, ease: 'power3.out' }); });
-  });
-  gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.c-left', { xPercent: -30, yPercent: 20, rotate: -14 }, 0)
-    .to('.c-right', { xPercent: 30, yPercent: 10, rotate: 14 }, 0)
-    .to('.c-mid', { yPercent: -18, scale: .92 }, 0)
-    .to('.wordmark span', { xPercent: -18 }, 0)
-    .to('.hero-copy', { yPercent: -20, opacity: .15 }, 0);
-
   // marquee reacting to scroll velocity
   const mq = gsap.to('#marquee', { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
   gsap.to('#finalTrack', { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });

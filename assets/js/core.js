@@ -58,7 +58,7 @@ ${page === 'home' ? `<div class="loader" id="loader" aria-hidden="true">
 <div class="progress" id="progress"></div>
 <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 <header class="nav" id="nav">
-  <a href="index.html" class="brand" aria-label="NovaFit, inicio"><img src="assets/img/logo.jpg" alt="Logo NovaFit"><b>NOVAFIT</b></a>
+  <a href="index.html" class="brand" aria-label="NovaFit Premium, inicio"><img src="assets/img/logo.jpg" alt="Logo NovaFit Premium"><span class="brand-lock"><b>NOVAFIT</b><em>PREMIUM</em></span></a>
   <nav class="links" id="links" aria-label="Principal">
     ${NAV.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
     <a class="links-cta" href="reservar.html">Reservar por WhatsApp</a>
@@ -90,11 +90,11 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="wordmark foot-word" aria-hidden="true"><span>NOVAFIT</span></div>
   <p class="wrap foot-copy">© <span id="year"></span> NovaFit. Todos los derechos reservados.</p>
 </footer>
-<button class="chat-fab magnetic" id="chatFab" aria-label="Abrir chat con Nova" aria-expanded="false">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="chat-dot"></span>
+<button class="chat-fab magnetic" id="chatFab" aria-label="Abrir chat con Nova AI" aria-expanded="false">
+  <img src="assets/img/logo.jpg" alt=""><span class="chat-ai">AI</span><span class="chat-dot"></span>
 </button>
-<section class="chat" id="chat" aria-label="Asistente Nova" hidden>
-  <header class="chat-head"><img src="assets/img/logo.jpg" alt=""><div><b>Nova</b><span>Asistente de NovaFit</span></div><button id="chatClose" aria-label="Cerrar chat">×</button></header>
+<section class="chat" id="chat" aria-label="Nova AI, recepcionista virtual" hidden>
+  <header class="chat-head"><span class="chat-logo"><img src="assets/img/logo.jpg" alt="Logo NovaFit"><i></i></span><div><b>Nova <span class="ai-tag">AI</span></b><span>Recepcionista virtual · en línea</span></div><button id="chatClose" aria-label="Cerrar chat">×</button></header>
   <div class="chat-log" id="chatLog" aria-live="polite"></div>
   <div class="chat-chips" id="chatChips"></div>
   <form class="chat-form" id="chatForm" autocomplete="off">

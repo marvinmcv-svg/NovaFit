@@ -1,4 +1,4 @@
-/* Nova: on-page assistant. Answers ONLY from window.NF (verified data). Unknown → WhatsApp handoff.
+/* Nova AI: on-page receptionist. Answers ONLY from window.NF (verified data). Unknown → WhatsApp handoff.
    Swap `answer()` for a call to an LLM endpoint (e.g. a /api/nova route grounded on data.js) when hosting allows. */
 {
 const D = window.NF;
@@ -28,7 +28,7 @@ function branchCard(b) {
 }
 
 const intents = [
-  { k: ['hola', 'buenas', 'buen dia', 'hey', 'que tal'], a: () => '¡Hola! Soy Nova 👋 Te ayudo con planes, precios, horarios de clases y sucursales de NovaFit. ¿Qué querés saber?' },
+  { k: ['hola', 'buenas', 'buen dia', 'hey', 'que tal'], a: () => '¡Hola! Soy Nova AI 👋 Te ayudo con planes, precios, horarios de clases y sucursales de NovaFit. ¿Qué querés saber?' },
   { k: ['meganova', 'todas las sucursales', 'cualquier sucursal'], a: () => `El <b>Plan Meganova</b> cuesta <b>${D.plans.meganova.p} Bs</b> e incluye aparatos, cardio, una disciplina a elección y acceso a <b>todas las sucursales NovaFit</b>. ${waLink(D.mainWa, 'Pedilo por WhatsApp')}.` },
   { k: ['amigo', 'pareja', 'grupo', 'dos personas', 'tres personas', 'acompan'], a: () => `Planes con amigos:<ul>${D.plans.group.map(p => `<li><b>${esc(p.n)}</b>: ${p.p} Bs por persona. ${esc(p.inc.split('.')[0])}.</li>`).join('')}</ul>` },
   { k: ['diario', 'por dia', 'un dia', 'pase'], a: () => 'El <b>pase diario</b> cuesta <b>50 Bs</b> (1 ingreso al día).' },
@@ -87,7 +87,7 @@ let opened = false;
 function toggle(o) {
   box.hidden = !o; fab.setAttribute('aria-expanded', o);
   if (o) {
-    if (!opened) { opened = true; add('¡Hola! Soy <b>Nova</b>, el asistente de NovaFit. Preguntame por planes, precios, clases o sucursales.', 'bot'); }
+    if (!opened) { opened = true; add('¡Hola! Soy <b>Nova AI</b>, la recepcionista virtual de NovaFit Premium. Preguntame por planes, precios, clases o sucursales.', 'bot'); }
     if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.from(box, { scale: .85, opacity: 0, y: 20, duration: .45, ease: 'back.out(1.6)' });
     setTimeout(() => input.focus(), 50);
     window.NFlenis && window.NFlenis.stop();

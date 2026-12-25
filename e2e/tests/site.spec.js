@@ -158,3 +158,19 @@ test('deep links to a discipline land on that discipline', async ({ page }) => {
   expect(top).toBeGreaterThan(-5);
   expect(top).toBeLessThan(260);
 });
+
+test('hero v2: arch slideshow advances, live card fills, branding shows Premium and Nova AI', async ({ page }) => {
+  await open(page, '/index.html');
+  await expect(page.locator('.brand-lock em')).toHaveText('PREMIUM');
+  await expect(page.locator('#hxArch')).toBeVisible();
+  await expect(page.locator('#hxOpen')).not.toHaveText(/Consultando/);
+  await expect(page.locator('#hxNext')).not.toHaveText('—');
+  const first = await page.locator('#hxName').textContent();
+  await page.mouse.move(2, 2);
+  await expect(page.locator('#hxName')).not.toHaveText(first, { timeout: 8000 });
+  // the CTA is reachable
+  await expect(page.getByRole('link', { name: 'Reservá tu clase' }).first()).toBeVisible();
+  await page.locator('#chatFab').click();
+  await expect(page.locator('.chat-head b')).toContainText('Nova AI');
+  await expect(page.locator('.chat-head img')).toHaveAttribute('src', /logo/);
+});

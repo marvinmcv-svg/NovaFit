@@ -20,40 +20,60 @@
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <canvas class="hero-arcs" id="arcs" aria-hidden="true"></canvas>
-  <div class="hero-grain" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker reveal-up"><span class="kdot"></span>Santa Cruz de la Sierra · Bolivia</p>
-      <h1 class="hero-title">
-        <span class="line"><span class="split">Entrená</span></span>
-        <span class="line"><span class="split">con clase,</span></span>
-        <span class="line gold"><span class="split">donde te</span></span>
-        <span class="line gold"><span class="split">quede mejor.</span></span>
-      </h1>
-      <p class="hero-lead reveal-up">La cadena de gimnasios más grande en la zona sur de Santa Cruz. Aparatos, cardio y una disciplina a elección en cada plan.</p>
-      <div class="hero-cta reveal-up">
+<!-- HERO v2: editorial arch. v1 is saved in archive/hero-v1 -->
+<section class="hx" id="hero">
+  <div class="hx-bg" aria-hidden="true">
+    <div class="hx-grid"></div>
+    <div class="hx-glow"></div>
+    <div class="hero-grain"></div>
+  </div>
+
+  <div class="hx-stage" id="hxStage">
+    <!-- layer 1: filled headline (behind the arch) -->
+    <h1 class="hx-title hx-fill" aria-label="Entrená con clase, donde te quede mejor">
+      <span class="hx-l hx-l1"><span class="hx-in">Entrená</span></span>
+      <span class="hx-l hx-l2"><span class="hx-in">con clase</span></span>
+    </h1>
+
+    <!-- layer 2: the arch slideshow -->
+    <a class="hx-arch" id="hxArch" href="disciplinas.html" aria-label="Ver disciplinas">
+      <span class="hx-slides" id="hxSlides"></span>
+      <span class="hx-shade"></span>
+      <span class="hx-chip"><b id="hxName">CrossFit</b><small><span id="hxIdx">01</span> / 07</small></span>
+      <span class="hx-bar"><i id="hxBar"></i></span>
+    </a>
+
+    <!-- layer 3: outline headline (over the arch) -->
+    <div class="hx-title hx-stroke" aria-hidden="true">
+      <span class="hx-l hx-l1"><span class="hx-in">Entrená</span></span>
+      <span class="hx-l hx-l2"><span class="hx-in">con clase</span></span>
+    </div>
+
+    <!-- rotating seal on the arch -->
+    <div class="hx-seal" id="hxSeal" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#sealPath" textLength="486" lengthAdjust="spacing">NOVAFIT PREMIUM • SANTA CRUZ • DESDE 05:00 • </textPath></text></svg>
+      <img src="assets/img/logo.jpg" alt="">
+    </div>
+  </div>
+
+  <div class="wrap hx-foot">
+    <div class="hx-copy">
+      <p class="hx-sub"><span class="gold">donde te quede mejor.</span></p>
+      <p class="hx-lead">La cadena de gimnasios más grande en la zona sur de Santa Cruz. Aparatos, cardio y una disciplina a elección en cada plan.</p>
+      <div class="hero-cta">
         <a class="btn btn-gold magnetic" href="reservar.html"><span>Reservá tu clase</span></a>
-        <a class="btn btn-ghost magnetic" href="planes.html"><span>Ver planes</span></a>
+        <a class="btn btn-ghost magnetic" href="planes.html"><span>Planes desde 50 Bs</span></a>
       </div>
     </div>
-    <div class="hero-stack" id="stack">
-      <figure class="card3d c-left" data-depth="0.6"><img src="assets/img/athlete-cable.jpg" alt="Socia entrenando en polea en NovaFit"></figure>
-      <figure class="card3d c-mid" data-depth="1"><img src="assets/img/gym-floor.jpg" alt="Sala de máquinas de NovaFit Premium Doble Vía"></figure>
-      <figure class="card3d c-right" data-depth="0.8"><img src="assets/img/athlete-pullup.jpg" alt="Socio entrenando en NovaFit"></figure>
-      <div class="badge-open" id="openBadge"><i></i><span>Consultando horario…</span></div>
-    </div>
+    <aside class="hx-live" id="hxLive" aria-live="polite">
+      <div class="hx-live-top"><i class="dot" id="hxDot"></i><span id="hxOpen">Consultando horario…</span></div>
+      <div class="hx-live-next"><small>Próxima clase · Doble Vía</small><b id="hxNext">—</b></div>
+      <a class="hx-live-go" href="horarios.html">Ver horario <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </aside>
   </div>
-  <div class="hero-stats wrap">
-    <div><b data-hcount="7">7</b><span>sucursales en Santa Cruz</span></div>
-    <div><b>05<em>:</em>00</b><span>abrimos de lunes a viernes</span></div>
-    <div><b data-hcount="7">7</b><span>disciplinas en Premium Doble Vía</span></div>
-    <div><b><small>Bs</small><span data-hcount="50">50</span></b><span>el pase diario</span></div>
-  </div>
-  <a class="scroll-cue" href="#manifesto" aria-label="Bajar"><span></span></a>
-  <div class="wordmark" aria-hidden="true"><span>NOVAFIT</span></div>
+
+  <div class="hx-ticker" aria-hidden="true"><div class="hx-ticker-in" id="hxTicker"></div></div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
@@ -156,6 +176,7 @@
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/booking.js"></script>
+<script src="assets/js/hero.js"></script>
 <script src="assets/js/home.js"></script>
 <script src="assets/js/chat.js"></script>
 </body>
