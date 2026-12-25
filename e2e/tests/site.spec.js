@@ -159,17 +159,21 @@ test('deep links to a discipline land on that discipline', async ({ page }) => {
   expect(top).toBeLessThan(260);
 });
 
-test('hero v2: arch slideshow advances, live card fills, branding shows Premium and Nova AI', async ({ page }) => {
+test('hero: stories advance, live status fills, branding shows Premium and Nova AI', async ({ page }) => {
   await open(page, '/index.html');
   await expect(page.locator('.brand-lock em')).toHaveText('PREMIUM');
-  await expect(page.locator('#hxArch')).toBeVisible();
-  await expect(page.locator('#hxOpen')).not.toHaveText(/Consultando/);
-  await expect(page.locator('#hxNext')).not.toHaveText('—');
-  const first = await page.locator('#hxName').textContent();
+  await expect(page.locator('h1.hz-title')).toBeVisible();
+  await expect(page.locator('#hzOpen')).not.toHaveText(/Consultando/);
+  await expect(page.locator('#hzNext')).not.toHaveText('—');
+  // the background photo actually covers the hero (guards against a collapsed layer)
+  const box = await page.locator('#hzMedia').boundingBox();
+  expect(box.width).toBeGreaterThan(200);
+  expect(box.height).toBeGreaterThan(300);
+  const first = await page.locator('#hzName').textContent();
   await page.mouse.move(2, 2);
-  await expect(page.locator('#hxName')).not.toHaveText(first, { timeout: 8000 });
-  // the CTA is reachable
-  await expect(page.getByRole('link', { name: 'Reservá tu clase' }).first()).toBeVisible();
+  await expect(page.locator('#hzName')).not.toHaveText(first, { timeout: 10000 });
+  const cta = page.locator('#hero').getByRole('link', { name: 'Reservá tu clase' });
+  await expect(cta).toBeInViewport();
   await page.locator('#chatFab').click();
   await expect(page.locator('.chat-head b')).toContainText('Nova AI');
   await expect(page.locator('.chat-head img')).toHaveAttribute('src', /logo/);
