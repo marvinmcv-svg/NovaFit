@@ -135,7 +135,8 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin) return;
-  const samePage = url.pathname === location.pathname || (url.pathname.endsWith('/index.html') && /\/$/.test(location.pathname)) || (/\/$/.test(url.pathname) && location.pathname.endsWith('/index.html'));
+  const norm = p => p.replace(/\.html$/, '').replace(/\/index$/, '/');
+  const samePage = norm(url.pathname) === norm(location.pathname);
   if (samePage && url.hash) { if (scrollToHash(url.hash)) { e.preventDefault(); history.replaceState(null, '', url.hash); } return; }
   if (samePage) return;
   // page transition
