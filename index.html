@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaFit · Gimnasios en Santa Cruz de la Sierra</title>
+<meta name="description" content="NovaFit: la cadena de gimnasios más grande en la zona sur de Santa Cruz. Sucursales, disciplinas, horarios de clases y planes desde 50 Bs.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg><img src="assets/img/logo.jpg" alt=""></div>
+  <div class="loader-count"><span id="loadNum">0</span>%</div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="NovaFit, inicio">
+    <img src="assets/img/logo.jpg" alt="Logo NovaFit">
+    <b>NOVAFIT</b>
+  </a>
+  <nav class="links" id="links">
+    <a href="#disciplinas">Disciplinas</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#planes">Planes</a>
+    <a href="#sucursales">Sucursales</a>
+    <a href="#comunidad">Comunidad</a>
+  </nav>
+  <a class="btn btn-gold magnetic nav-cta" href="https://wa.me/59177880898" target="_blank" rel="noopener"><span>Inscribite</span></a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas class="hero-arcs" id="arcs" aria-hidden="true"></canvas>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker reveal-up">Santa Cruz de la Sierra · Bolivia</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="split">Entrená</span></span>
+        <span class="line"><span class="split">con clase,</span></span>
+        <span class="line gold"><span class="split">donde te</span></span>
+        <span class="line gold"><span class="split">quede mejor.</span></span>
+      </h1>
+      <p class="hero-lead reveal-up">La cadena de gimnasios más grande en la zona sur de Santa Cruz. Aparatos, cardio y una disciplina a elección en cada plan.</p>
+      <div class="hero-cta reveal-up">
+        <a class="btn btn-gold magnetic" href="#planes"><span>Ver planes</span></a>
+        <a class="btn btn-ghost magnetic" href="#sucursales"><span>Encontrá tu sucursal</span></a>
+      </div>
+    </div>
+    <div class="hero-stack" id="stack">
+      <figure class="card3d c-left" data-depth="0.6"><img src="assets/img/athlete-cable.jpg" alt="Socia entrenando en polea en NovaFit"></figure>
+      <figure class="card3d c-mid" data-depth="1"><img src="assets/img/gym-floor.jpg" alt="Sala de máquinas de NovaFit Premium Doble Vía"></figure>
+      <figure class="card3d c-right" data-depth="0.8"><img src="assets/img/athlete-pullup.jpg" alt="Socio haciendo elevaciones de piernas en NovaFit"></figure>
+      <div class="badge-open" id="openBadge"><i></i><span>Consultando horario…</span></div>
+    </div>
+  </div>
+  <div class="hero-stats wrap">
+    <div><b data-count="7">0</b><span>sucursales en Santa Cruz</span></div>
+    <div><b>05<em>:</em>00</b><span>abrimos de lunes a viernes</span></div>
+    <div><b data-count="7">0</b><span>disciplinas en Premium Doble Vía</span></div>
+    <div><b><small>Bs</small><span data-count="50">0</span></b><span>el pase diario</span></div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><span>NOVAFIT</span></div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- Manifesto -->
+<section class="manifesto wrap" id="manifesto">
+  <p class="scrub-text" id="scrubText">Siete sucursales diseñadas para entrenar con clase. Máquinas, cardio y clases guiadas en un mismo lugar, abiertos desde las cinco de la mañana hasta las once de la noche. Elegí la sede que te quede mejor y empezá hoy.</p>
+</section>
+
+<!-- Clip-path zoom reveal -->
+<section class="zoom" id="zoom">
+  <div class="zoom-pin">
+    <div class="zoom-media" id="zoomMedia">
+      <img src="assets/img/interior.jpg" alt="Sala de entrenamiento iluminada de NovaFit">
+    </div>
+    <div class="zoom-copy" id="zoomCopy">
+      <h2>Una sola familia,<br><span class="gold">siete puertas.</span></h2>
+      <p>Con el Plan Meganova entrenás en todas las sucursales NovaFit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Disciplinas: horizontal pinned scroll -->
+<section class="disc" id="disciplinas">
+  <div class="disc-pin">
+    <div class="wrap disc-head">
+      <h2 class="section-title">Disciplinas</h2>
+      <p>Cada plan incluye aparatos, cardio y <b>una disciplina a elección</b>.</p>
+    </div>
+    <div class="disc-track" id="discTrack"></div>
+  </div>
+</section>
+
+<!-- Horarios de clases -->
+<section class="sched wrap" id="horarios">
+  <div class="sched-head">
+    <h2 class="section-title">Horario de clases</h2>
+    <p>Premium Doble Vía. Consultá el horario de tu sucursal por WhatsApp.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="sched-list" id="schedList" role="tabpanel"></div>
+</section>
+
+<!-- Planes -->
+<section class="plans" id="planes">
+  <div class="wrap">
+    <div class="plans-head">
+      <h2 class="section-title">Planes</h2>
+      <div class="toggle" id="planToggle" role="tablist">
+        <button role="tab" aria-selected="true" data-v="solo">Individual</button>
+        <button role="tab" aria-selected="false" data-v="group">Con amigos</button>
+        <i class="toggle-pill"></i>
+      </div>
+    </div>
+    <div class="plans-body">
+      <div class="plan-grid" id="planGrid"></div>
+      <aside class="mega-wrap">
+        <div class="mega tilt" id="mega">
+          <div class="mega-sheen"></div>
+          <div class="mega-top"><img src="assets/img/logo.jpg" alt=""><span>Todas las sucursales</span></div>
+          <h3>Plan Meganova</h3>
+          <div class="mega-price"><small>Bs</small><b>350</b><span>/mes</span></div>
+          <p>Aparatos, cardio, una disciplina a elección y acceso a <b>todas las sucursales NovaFit</b>.</p>
+          <a class="btn btn-dark magnetic" href="https://wa.me/59177880898?text=Hola%20NovaFit%2C%20quiero%20info%20del%20Plan%20Meganova" target="_blank" rel="noopener"><span>Quiero Meganova</span></a>
+        </div>
+      </aside>
+    </div>
+    <p class="fine">Precios publicados por NovaFit Premium Doble Vía. Pueden variar según la sucursal y las promociones vigentes: confirmalos por WhatsApp antes de inscribirte.</p>
+  </div>
+</section>
+
+<!-- Sucursales -->
+<section class="branches wrap" id="sucursales">
+  <div class="branches-head">
+    <h2 class="section-title">Sucursales</h2>
+    <p>Elegí la que te quede mejor. El estado de apertura se calcula con la hora de Santa Cruz.</p>
+  </div>
+  <div class="branches-body">
+    <ul class="branch-list" id="branchList"></ul>
+    <div class="branch-view" id="branchView"></div>
+  </div>
+  <article class="newsite">
+    <img src="assets/img/building-new.jpg" alt="Nuevo edificio NovaFit Premium Doble Vía">
+    <div>
+      <p class="kicker">Nueva ubicación</p>
+      <h3>Nueva Premium Doble Vía</h3>
+      <p>Doble Vía La Guardia, entre 5to y 6to anillo, a media cuadra del nuevo Mall Ventura Sur. Más espacio, mejor infraestructura y más máquinas.</p>
+      <a class="btn btn-gold magnetic" href="https://wa.me/59177880898" target="_blank" rel="noopener"><span>Consultar</span></a>
+    </div>
+  </article>
+</section>
+
+<!-- Comunidad -->
+<section class="community" id="comunidad">
+  <div class="wrap comm-grid">
+    <figure class="comm-photo tilt"><img src="assets/img/team.jpg" alt="Equipo de NovaFit"></figure>
+    <div>
+      <h2 class="section-title">Comunidad</h2>
+      <p class="comm-lead">En NovaFit no solo entrenás: compartís. Así se vivieron los últimos meses en la familia NovaFit.</p>
+      <ol class="moments" id="moments"></ol>
+      <div class="socials">
+        <a href="https://www.instagram.com/novafit.premium/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/novafit.premium.gimnasio/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final">
+  <div class="final-marquee" aria-hidden="true"><div id="finalTrack"></div></div>
+  <div class="wrap final-inner">
+    <h2>Tu primer día<br><span class="gold">empieza hoy.</span></h2>
+    <a class="btn btn-gold btn-xl magnetic" href="https://wa.me/59177880898?text=Hola%20NovaFit%2C%20quiero%20inscribirme" target="_blank" rel="noopener"><span>Escribinos por WhatsApp</span></a>
+    <p class="fine">+591 77880898 · novafitcentral@gmail.com</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><img src="assets/img/logo.jpg" alt=""><p>NovaFit · Santa Cruz de la Sierra, Bolivia</p></div>
+    <div><h4>Sucursales</h4><ul id="footBranches"></ul></div>
+    <div><h4>Contacto</h4><ul>
+      <li><a href="https://wa.me/59177880898" target="_blank" rel="noopener">WhatsApp +591 77880898</a></li>
+      <li>novafitcentral@gmail.com</li>
+      <li><a href="https://www.instagram.com/novafit.premium/" target="_blank" rel="noopener">@novafit.premium</a></li>
+    </ul></div>
+  </div>
+  <p class="wrap foot-copy">© <span id="year"></span> NovaFit. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Chat widget -->
+<button class="chat-fab magnetic" id="chatFab" aria-label="Abrir chat con Nova" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+  <span class="chat-dot"></span>
+</button>
+<section class="chat" id="chat" aria-label="Asistente Nova" hidden>
+  <header class="chat-head">
+    <img src="assets/img/logo.jpg" alt="">
+    <div><b>Nova</b><span>Asistente de NovaFit</span></div>
+    <button id="chatClose" aria-label="Cerrar chat">×</button>
+  </header>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" placeholder="Preguntá por precios, horarios, sucursales…" aria-label="Escribí tu pregunta">
+    <button aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
+  </form>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chat.js"></script>
+</body>
+</html>
