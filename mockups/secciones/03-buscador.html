@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Sección 03 · Buscador · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="sec.css">
+<style>
+.bx{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.filters{position:sticky;top:100px;display:flex;flex-direction:column;gap:26px}
+.fg h3{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fg div{display:flex;flex-wrap:wrap;gap:8px}
+.count{font-size:15px;color:var(--mute)}.count b{color:var(--ink);font-size:22px;font-weight:800;letter-spacing:-.02em;margin-right:6px}
+.reset{all:unset;cursor:pointer;color:var(--gold);font-weight:800;font-size:14px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px;border-radius:20px;background:#141414;box-shadow:inset 0 0 0 1px #ffffff10;text-decoration:none;transition:background .3s,transform .5s var(--ease),opacity .4s;animation:pop .6s var(--ease) both}
+.row:hover{background:#1a1a1a;transform:translateY(-2px)}
+.row img{width:120px;height:150px;object-fit:cover;border-radius:12px}
+.row h3{margin:2px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.row p{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.lv{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:700;color:var(--mute)}
+.lv i{display:inline-flex;gap:3px}.lv i b{width:14px;height:4px;border-radius:3px;background:#ffffff1f}.lv i b.f{background:var(--gold)}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.times span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:#ffffff12;font-variant-numeric:tabular-nums}
+.empty{grid-column:1/-1;padding:48px 24px;border-radius:20px;background:#121212;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:1000px){.bx{grid-template-columns:1fr}.filters{position:static;gap:18px}.fg div{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:0 18px;scrollbar-width:none}.fg div::-webkit-scrollbar{display:none}.res{grid-template-columns:1fr}.row{grid-template-columns:96px 1fr;gap:14px;padding:12px}.row img{width:96px;height:128px}}
+</style></head>
+<body data-mock="3" data-set="secciones">
+<main><div class="ctx"></div>
+<section class="sec" aria-labelledby="t"><div class="sec-in">
+  <div class="head rv"><div><h2 class="h2" id="t">¿Qué disciplina <em>va con vos?</em></h2>
+    <p class="lead">Contanos cuándo podés venir y qué buscás. Te mostramos las clases que encajan y a qué hora son.</p></div></div>
+  <div class="bx">
+    <aside class="filters rv" data-d=".05">
+      <div class="fg"><h3>¿Cuándo podés?</h3><div id="fShift"></div></div>
+      <div class="fg"><h3>Intensidad</h3><div id="fLvl"></div></div>
+      <div class="fg"><h3>¿Qué buscás?</h3><div id="fFocus"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><p class="count" id="count" aria-live="polite"></p><button class="reset" id="reset">Limpiar</button></div>
+    </aside>
+    <div class="res rv" data-d=".1" id="res"></div>
+  </div>
+</div></section></main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script>
+<script src="sec.js"></script>
+<script>
+const { D, IMG, esc } = MK;
+const ds = D.disciplines, sch = D.schedule;
+const times = (n, shifts) => Object.entries(sch).filter(([s]) => !shifts.size || shifts.has(s)).flatMap(([, r]) => r.filter(x => x[0] === n).map(x => x[1])).sort();
+const LV = [['Suave', l => l <= 2], ['Media', l => l === 3], ['Alta', l => l >= 4]];
+const GROUPS = { 'Fuerza': ['Fuerza', 'Fuerza relativa', 'Potencia', 'Tonificación'], 'Cardio': ['Cardio', 'Cardio suave', 'Resistencia', 'Energía'], 'Técnica': ['Técnica', 'Control', 'Reflejos', 'Coordinación'], 'Ritmo y baile': ['Ritmo'], 'Movilidad': ['Movilidad', 'Core', 'Bienestar'] };
+const focus = Object.keys(GROUPS).filter(g => ds.some(d => d.focus.some(f => GROUPS[g].includes(f))));
+const st = { shift: new Set(), lvl: new Set(), focus: new Set() };
+const chips = (id, list, key) => { document.getElementById(id).innerHTML = list.map(v => `<button class="chip" aria-pressed="false" data-k="${key}" data-v="${esc(v)}">${esc(v)}</button>`).join(''); };
+chips('fShift', Object.keys(sch), 'shift'); chips('fLvl', LV.map(l => l[0]), 'lvl'); chips('fFocus', focus, 'focus');
+function render() {
+  const out = ds.filter(d => (!st.shift.size || times(d.n, st.shift).length) && (!st.lvl.size || LV.some(([n, f]) => st.lvl.has(n) && f(d.lvl))) && (!st.focus.size || [...st.focus].some(g => d.focus.some(f => GROUPS[g].includes(f)))));
+  document.getElementById('count').innerHTML = `<b>${out.length}</b>${out.length === 1 ? 'disciplina' : 'disciplinas'} para vos`;
+  document.getElementById('res').innerHTML = out.length ? out.map((d, i) => { const t = times(d.n, st.shift); return `<a class="row" href="../../disciplinas.html#${d.id}" style="animation-delay:${i * .04}s"><img src="${IMG(d.img)}" alt="" loading="lazy"><div><h3>${esc(d.n)}</h3><div class="lv"><i aria-label="Intensidad ${d.lvl} de 5">${[1,2,3,4,5].map(k => `<b class="${k <= d.lvl ? 'f' : ''}"></b>`).join('')}</i>${d.focus.join(' · ')}</div><p>${esc(d.d)}</p><div class="times">${t.length ? t.map(x => `<span>${x}</span>`).join('') : '<span>Horario por confirmar</span>'}</div></div></a>`; }).join('')
+    : `<div class="empty"><b>Ninguna clase con esa combinación</b>Probá con otro turno o intensidad, o escribinos y te ayudamos a elegir.</div>`;
+}
+document.querySelector('.filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const s = st[b.dataset.k], v = b.dataset.v; s.has(v) ? s.delete(v) : s.add(v);
+  b.setAttribute('aria-pressed', s.has(v)); render();
+});
+document.getElementById('reset').addEventListener('click', () => { Object.values(st).forEach(s => s.clear()); document.querySelectorAll('.filters .chip').forEach(c => c.setAttribute('aria-pressed', false)); render(); });
+render();
+</script>
+</body></html>

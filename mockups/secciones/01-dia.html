@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Sección 01 · Un día · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="sec.css">
+<style>
+.tl-wrap{position:relative;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * clamp(18px,4vw,56px));padding:0 clamp(18px,4vw,56px) 8px}
+.tl-wrap::-webkit-scrollbar{display:none}
+.tl{position:relative;min-width:980px;height:var(--h,300px)}
+.hr{position:absolute;top:0;bottom:0;border-left:1px solid #ffffff10}
+.hr span{position:absolute;top:0;left:6px;font-size:12px;font-weight:700;color:#6f6d66;font-variant-numeric:tabular-nums}
+.shift{position:absolute;top:30px;height:26px;display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border-top:2px solid var(--gold)}
+.open{position:absolute;top:72px;height:8px;border-radius:8px;background:repeating-linear-gradient(90deg,#3ddc8433 0 6px,#3ddc8418 6px 12px)}
+.open::after{content:"Sedes abiertas";position:absolute;left:8px;top:12px;font-size:11px;font-weight:700;color:#6fbf8f}
+.cl{position:absolute;height:58px;padding:8px 9px;border-radius:14px;background:#161616;box-shadow:inset 0 0 0 1px #ffffff14;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
+.cl b{font-size:13px;font-weight:800;font-stretch:72%;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cl small{font-size:10.5px;font-stretch:85%;color:var(--mute);font-variant-numeric:tabular-nums}
+.cl:hover{background:#1f1f1f;transform:translateY(-2px)}
+.cl.past{opacity:.55}
+.cl.live{background:var(--gold);box-shadow:none;color:#0a0a0a}.cl.live small{color:#3d2e00}
+.now{position:absolute;top:22px;bottom:0;width:2px;background:var(--green);z-index:3}
+.now span{position:absolute;top:-22px;left:50%;translate:-50% 0;padding:2px 8px;border-radius:999px;background:var(--green);color:#04140a;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(36px,5vh,56px);padding-top:28px;border-top:1px solid #ffffff14}
+.sum h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sum p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
+.hint{display:none;font-size:12px;color:#77756d;font-weight:700;margin-bottom:10px}
+@media(max-width:900px){.sum{grid-template-columns:1fr;gap:18px}.hint{display:block}.tl{min-width:1500px}}
+</style></head>
+<body data-mock="1" data-set="secciones">
+<main><div class="ctx"></div>
+<section class="sec" aria-labelledby="t"><div class="sec-in">
+  <div class="head rv">
+    <div><h2 class="h2" id="t">Un día en NovaFit, <em>de 05:00 a 23:00.</em></h2>
+    <p class="lead">Las clases de hoy en Premium Doble Vía, con la hora de Santa Cruz. Aparatos y cardio están disponibles todo el día; las clases, en estos horarios.</p></div>
+    <a class="lnk" href="../../horarios.html">Horario completo <span class="arr"></span></a>
+  </div>
+  <p class="hint">Deslizá para ver todo el día</p>
+  <div class="tl-wrap rv" data-d=".1" id="wrap"><div class="tl" id="tl"></div></div>
+  <div class="sum rv" data-d=".2" id="sum"></div>
+</div></section></main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script>
+<script src="sec.js"></script>
+<script>
+const { D, now, toMin, esc, ARROW } = MK;
+document.querySelectorAll('.arr').forEach(a => a.outerHTML = ARROW);
+const S = 300, E = 1380, pct = m => ((m - S) / (E - S) * 100) + '%';
+const tl = document.getElementById('tl'), n = now(), cur = n.min;
+const cls = Object.entries(D.schedule).flatMap(([sh, rows]) => rows.map(r => ({ sh, n: r[0], a: toMin(r[1]), b: toMin(r[2]), ta: r[1], tb: r[2] }))).sort((x, y) => x.a - y.a);
+const lanes = []; cls.forEach(c => { let l = lanes.findIndex(end => end <= c.a); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = c.b; c.l = l; });
+let h = '';
+for (let m = S; m <= E; m += 60) h += `<div class="hr" style="left:${pct(m)}"><span>${String(m / 60).padStart(2, '0')}:00</span></div>`;
+[['Mañana', 300, 720], ['Tarde', 720, 1140], ['Noche', 1140, 1380]].forEach(([t, a, b]) => h += `<div class="shift" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)} - 8px)">${t}</div>`);
+const weekday = n.day >= 1 && n.day <= 5;
+if (weekday) h += `<div class="open" style="left:${pct(300)};right:0"></div>`;
+cls.forEach(c => {
+  const st = c.b <= cur ? 'past' : c.a <= cur ? 'live' : '';
+  h += `<a class="cl ${st}" href="../../disciplinas.html" style="left:calc(${pct(c.a)} + 2px);width:calc(${pct(c.b)} - ${pct(c.a)} - 4px);top:${112 + c.l * 66}px" title="${esc(c.n)} ${c.ta}–${c.tb}"><b>${esc(c.n)}</b><small>${c.ta}–${c.tb}${st === 'live' ? ' · ahora' : ''}</small></a>`;
+});
+const inDay = cur >= S && cur <= E;
+if (inDay) h += `<div class="now" style="left:${pct(cur)}"><span>Ahora ${String(n.h).padStart(2, '0')}:${String(n.m).padStart(2, '0')}</span></div>`;
+tl.style.setProperty('--h', (112 + lanes.length * 66 + 10) + 'px');
+tl.innerHTML = h;
+const nx = cls.find(c => c.b > cur), focus = nx ? (nx.a <= cur ? cur : nx.a) - 45 : cur;
+if (focus >= S && focus <= E) { const w = document.getElementById('wrap'); requestAnimationFrame(() => { w.scrollLeft = tl.offsetWidth * (focus - S) / (E - S) - 60; }); }
+document.getElementById('sum').innerHTML = Object.entries(D.schedule).map(([sh, rows]) => `<div><h3>${sh} · ${rows.length} clases</h3><p>${[...new Set(rows.map(r => r[0]))].map(esc).join(', ')}. Desde las ${rows[0][1]}.</p></div>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Sección 06 · Sedes · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="sec.css">
+<style>
+.zones{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.flt{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer;width:max-content}
+.flt input{width:18px;height:18px;accent-color:var(--gold)}
+.list{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.sd{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px;border-radius:22px;background:#141414;box-shadow:inset 0 0 0 1px #ffffff10;animation:pop .6s var(--ease) both}
+.sd img{width:150px;height:100%;min-height:130px;object-fit:cover;border-radius:14px}
+.sd h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sd h3 small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:#f6b50022;color:var(--gold)}
+.sd p{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.sd .st{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:700}
+.sd .acts{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap}
+.sd .acts a{font-size:13px;font-weight:800;color:var(--gold);text-decoration:none}.sd .acts a.w{color:var(--wa)}
+.sd.top{grid-row:span 3;grid-template-columns:1fr;background:#17140b;box-shadow:inset 0 0 0 1px #f6b50055}
+.sd.top img{width:100%;height:auto;aspect-ratio:16/9;min-height:0}
+.sd.top h3{font-size:26px}
+.badge{display:inline-flex;margin-bottom:8px;font-size:12px;font-weight:800;color:#0a0a0a;background:var(--gold);padding:4px 10px;border-radius:999px}
+.dist{font-size:12px;font-weight:700;color:#77756d;margin-top:4px}
+.empty{grid-column:1/-1;padding:40px;border-radius:20px;background:#121212;color:var(--mute);text-align:center}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:900px){.list{grid-template-columns:1fr}.sd.top{grid-row:auto}.sd{grid-template-columns:104px 1fr;gap:14px}.sd img{width:104px;min-height:110px}.zones{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:0 18px;scrollbar-width:none}.zones::-webkit-scrollbar{display:none}}
+</style></head>
+<body data-mock="6" data-set="secciones">
+<main><div class="ctx"></div>
+<section class="sec" aria-labelledby="t"><div class="sec-in">
+  <div class="head rv"><div><h2 class="h2" id="t">¿Dónde vivís <em>o trabajás?</em></h2>
+    <p class="lead">Elegí tu zona y te ordenamos las sedes de la más cercana a la más lejana, con su horario de hoy.</p></div></div>
+  <div class="zones rv" id="zones" role="group" aria-label="Tu zona"></div>
+  <label class="flt rv"><input type="checkbox" id="openOnly">Solo abiertas ahora</label>
+  <div class="list rv" data-d=".1" id="list" aria-live="polite"></div>
+</div></section></main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script>
+<script src="sec.js"></script>
+<script>
+const { D, IMG, isOpen, today, esc } = MK;
+const ring = { 'doble-via': 3, 'santos-dumont': 6.5, 'moscu': 8, 'plan-3000': 9.5, 'new': 5.5 };
+const sedes = [...D.branches, { id: 'new', name: D.newSite.name, tier: 'Nueva', addr: D.newSite.addr, img: D.newSite.img }];
+const zones = [['3er anillo', 3], ['4to anillo', 4], ['5to anillo', 5], ['6to anillo', 6], ['7mo anillo', 7], ['8vo anillo', 8], ['Plan 3000', 9.5]];
+let z = 3;
+document.getElementById('zones').innerHTML = zones.map(([n, r]) => `<button class="chip" data-r="${r}" aria-pressed="${r === z}">${n}</button>`).join('');
+function card(b, i, top) {
+  const t = b.hours && today(b), on = b.hours && isOpen(b);
+  const st = b.hours ? (on ? `<span class="dot on"></span>Abierta · cierra ${t[3]}` : t ? `<span class="dot"></span>Cerrada · hoy ${t[2]}–${t[3]}` : `<span class="dot"></span>Hoy cerrada`) : `<span class="dot"></span>${b.id === 'new' ? 'Próximamente' : 'Horario por WhatsApp'}`;
+  const d = ring[b.id] != null ? Math.abs(ring[b.id] - z) : null;
+  return `<article class="sd${top ? ' top' : ''}" style="animation-delay:${i * .05}s"><img src="${IMG(b.img)}" alt="" loading="lazy"><div>${top ? '<span class="badge">La más cerca tuyo</span>' : ''}<h3>${esc(b.name)} <small>${esc(b.tier)}</small></h3>${b.addr ? `<p>${esc(b.addr)}</p>` : '<p>Consultá la dirección por WhatsApp.</p>'}${d != null ? `<div class="dist">${d < .75 ? 'En tu zona' : `≈ ${Math.round(d)} anillo${Math.round(d) === 1 ? '' : 's'} de distancia`}</div>` : ''}<div class="st">${st}</div><div class="acts">${b.maps ? `<a href="${b.maps}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}${b.wa ? `<a class="w" href="https://wa.me/${b.wa}" target="_blank" rel="noopener">WhatsApp</a>` : `<a class="w" href="https://wa.me/${D.mainWa}" target="_blank" rel="noopener">Consultar</a>`}</div></div></article>`;
+}
+function render() {
+  const only = document.getElementById('openOnly').checked;
+  const list = sedes.filter(b => !only || (b.hours && isOpen(b))).sort((a, b) => (ring[a.id] == null ? 99 : Math.abs(ring[a.id] - z)) - (ring[b.id] == null ? 99 : Math.abs(ring[b.id] - z)));
+  document.getElementById('list').innerHTML = list.length ? list.map((b, i) => card(b, i, i === 0)).join('') : '<div class="empty">Ahora no hay sedes abiertas. Abrimos de lunes a viernes a las 05:00.</div>';
+}
+document.getElementById('zones').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; z = +b.dataset.r; document.querySelectorAll('#zones .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render(); });
+document.getElementById('openOnly').addEventListener('change', render);
+render();
+</script>
+</body></html>

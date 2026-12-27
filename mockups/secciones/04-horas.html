@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Sección 04 · Horas · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="sec.css">
+<style>
+.days{display:flex;gap:6px;margin-bottom:26px;flex-wrap:wrap}
+.days .chip{min-width:52px;justify-content:center;flex-direction:column;height:56px;gap:0;line-height:1.1}
+.days .chip small{font-size:10px;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.06em}
+.gantt{position:relative;border-radius:24px;background:#111;box-shadow:inset 0 0 0 1px #ffffff10;padding:20px clamp(16px,2vw,28px) 12px}
+.scale{position:relative;height:22px;margin-left:var(--lw);font-size:11px;font-weight:700;color:#6f6d66;font-variant-numeric:tabular-nums}
+.scale span{position:absolute;translate:-50% 0}
+.gr{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;min-height:64px;border-top:1px solid #ffffff0c}
+.gn b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.gn small{font-size:12px;color:var(--mute)}
+.track{position:relative;height:36px;border-radius:10px;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px calc(100% / 18))}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:8px;background:#f6b5002e;box-shadow:inset 0 0 0 1px #f6b50066;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:800;color:var(--gold2);white-space:nowrap;overflow:hidden;transform-origin:left;animation:grow .9s var(--ease) both}
+.bar.on{background:var(--gold);box-shadow:none;color:#0a0a0a}
+.closed{position:absolute;inset:4px 0;display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:700;color:#5f5d57}
+.nowl{position:absolute;top:0;bottom:0;width:2px;background:var(--green);z-index:2;margin-left:var(--lw)}
+.nowl span{position:absolute;top:-2px;left:6px;font-size:11px;font-weight:800;color:var(--green);white-space:nowrap}
+.stat{display:inline-flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;font-weight:700;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#77756d}
+@keyframes grow{from{transform:scaleX(0)}}
+.gantt{--lw:230px}
+@media(max-width:900px){.gantt{--lw:0px;padding:14px 12px}.gr{grid-template-columns:1fr;gap:6px;padding:10px 0}.scale span:nth-child(even){display:none}.days{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:0 18px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}.nowl span{top:-16px}}
+</style></head>
+<body data-mock="4" data-set="secciones">
+<main><div class="ctx"></div>
+<section class="sec" aria-labelledby="t"><div class="sec-in">
+  <div class="head rv"><div><h2 class="h2" id="t">Abierto <em>cuando vos podés.</em></h2>
+    <p class="lead">Elegí el día y mirá qué sedes están abiertas y hasta qué hora. Todo con la hora de Santa Cruz.</p></div>
+    <a class="lnk" href="../../sucursales.html">Ver todas las sedes <span class="arr"></span></a></div>
+  <div class="days rv" id="days" role="group" aria-label="Día"></div>
+  <div class="gantt rv" data-d=".1" id="g"></div>
+  <p class="foot rv" data-d=".15"><span>Las sedes Express confirman su horario por WhatsApp.</span><span>Feriados: horario especial por sede.</span></p>
+</div></section></main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script>
+<script src="sec.js"></script>
+<script>
+const { D, now, toMin, esc, ARROW } = MK;
+document.querySelectorAll('.arr').forEach(a => a.outerHTML = ARROW);
+const S = 300, E = 1380, pct = m => ((Math.max(S, Math.min(E, m)) - S) / (E - S) * 100);
+const names = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'], order = [1, 2, 3, 4, 5, 6, 0];
+const n = now(); let day = n.day;
+const bs = D.withHours ? D.withHours() : D.branches.filter(b => b.hours);
+document.getElementById('days').innerHTML = order.map(d => `<button class="chip" data-d="${d}" aria-pressed="${d === day}"><span>${names[d].slice(0, 3)}</span><small>${d === n.day ? 'Hoy' : ''}&nbsp;</small></button>`).join('');
+function render() {
+  let h = `<div class="scale">${[5, 7, 9, 11, 13, 15, 17, 19, 21, 23].map(x => `<span style="left:${pct(x * 60)}%">${String(x).padStart(2, '0')}:00</span>`).join('')}</div>`;
+  bs.forEach((b, i) => {
+    const r = b.hours.find(x => day >= x[0] && day <= x[1]);
+    const on = r && day === n.day && n.min >= toMin(r[2]) && n.min < toMin(r[3]);
+    const stat = day === n.day ? (on ? `<span class="stat"><span class="dot on"></span>Abierta ahora</span>` : `<span class="stat"><span class="dot"></span>Cerrada ahora</span>`) : '';
+    h += `<div class="gr"><div class="gn"><b>${esc(b.name)}</b>${stat}</div><div class="track">${r ? `<div class="bar ${on ? 'on' : ''}" style="left:${pct(toMin(r[2]))}%;width:${pct(toMin(r[3])) - pct(toMin(r[2]))}%;animation-delay:${i * .07}s">${r[2]}–${r[3]}</div>` : `<div class="closed">Cerrada</div>`}</div></div>`;
+  });
+  const g = document.getElementById('g'); g.innerHTML = h;
+  if (day === n.day && n.min >= S && n.min <= E) g.insertAdjacentHTML('beforeend', `<div class="nowl" style="left:calc((100% - var(--lw) - 2 * clamp(16px,2vw,28px)) * ${pct(n.min) / 100} + clamp(16px,2vw,28px))"><span>${String(n.h).padStart(2, '0')}:${String(n.m).padStart(2, '0')}</span></div>`);
+}
+document.getElementById('days').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; day = +b.dataset.d; document.querySelectorAll('#days .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render(); });
+render();
+</script>
+</body></html>

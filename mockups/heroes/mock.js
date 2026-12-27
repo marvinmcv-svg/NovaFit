@@ -39,7 +39,11 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="mk-nav${light ? '
 
 // switcher between mockups
 const n = +document.body.dataset.mock, T = 10, pad = x => String(x).padStart(2, '0');
-const files = ['01-oro', '02-tablero', '03-indice', '04-columnas', '05-linterna', '06-anillos', '07-pase', '08-elastico', '09-bento', '10-duotono'];
+const SETS = {
+  heroes: ['01-oro', '02-tablero', '03-indice', '04-columnas', '05-linterna', '06-anillos', '07-pase', '08-elastico', '09-bento', '10-duotono'],
+  secciones: ['01-dia', '02-incluye', '03-buscador', '04-horas', '05-planes', '06-sedes', '07-comunidad', '08-chat', '09-preguntas', '10-cierre']
+};
+const files = SETS[document.body.dataset.set || 'heroes'];
 if (n) document.body.insertAdjacentHTML('beforeend', `<nav class="mk-switch" aria-label="Mockups">
   <a href="${files[(n + T - 2) % T]}.html" aria-label="Anterior"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg></a>
   <a href="index.html"><i class="gl">Galería · </i>${pad(n)}/${T}</a>

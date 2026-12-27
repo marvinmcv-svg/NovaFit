@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Sección 02 · Qué incluye · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="sec.css">
+<style>
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1.7fr auto 1.1fr;align-items:stretch;gap:14px}
+.op{align-self:center;font-size:40px;font-weight:300;color:#5f5d57;line-height:1}
+.tile{position:relative;border-radius:24px;background:#141414;box-shadow:inset 0 0 0 1px #ffffff12;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;overflow:hidden}
+.tile svg.ic{width:44px;height:44px;color:var(--gold)}
+.tile h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.tile p{margin:6px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+.tile.disc{padding:0;isolation:isolate}
+.tile.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.tile.disc img.out{opacity:0;transform:scale(1.06)}
+.tile.disc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#00000040,#000000e6 70%)}
+.dbody{padding:24px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ffffff1f}
+.dbody dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.dbody dt{color:var(--gold);font-weight:700}.dbody dd{margin:0;color:#d6d6d1}
+.tile.res{background:var(--gold);color:#0a0a0a;box-shadow:none}
+.tile.res p{color:#3d2e00}
+.res .pr{font-size:clamp(44px,4.2vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.res .pr small{font-size:16px;letter-spacing:0;font-weight:700}
+.res a{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#0a0a0a;text-decoration:none;font-size:15px}
+.res a svg{width:18px;height:18px}
+.picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.note{margin-top:22px;color:var(--mute);font-size:14px}.note b{color:var(--ink)}
+@media(max-width:1000px){
+  .eq{grid-template-columns:1fr 1fr;gap:10px}.op{display:none}
+  .tile{min-height:0;padding:18px;gap:18px}.tile svg.ic{width:34px;height:34px}.tile h3{font-size:20px}
+  .tile.disc{grid-column:1/-1;min-height:400px;padding:0}.tile.res{grid-column:1/-1}
+  .picker{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:0 18px 4px;scrollbar-width:none}.picker::-webkit-scrollbar{display:none}
+}
+</style></head>
+<body data-mock="2" data-set="secciones">
+<main><div class="ctx"></div>
+<section class="sec" aria-labelledby="t"><div class="sec-in">
+  <div class="head rv"><div><h2 class="h2" id="t">Un plan, <em>todo incluido.</em></h2>
+    <p class="lead">Cada plan por periodo suma aparatos, cardio y una disciplina a elección. Elegí la tuya y mirá qué te llevás.</p></div></div>
+  <div class="picker rv" id="picker" role="group" aria-label="Elegí tu disciplina"></div>
+  <div class="eq rv" data-d=".1">
+    <div class="tile"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 20v8m6-12v16m24-16v16m6-12v8M12 24h24"/></svg><div><h3>Aparatos</h3><p>Toda la zona de máquinas de tu sede.</p></div></div>
+    <span class="op" aria-hidden="true">+</span>
+    <div class="tile"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4 26h9l4-9 6 17 5-12 3 4h13"/></svg><div><h3>Cardio</h3><p>La zona de cardio, todo el horario de la sede.</p></div></div>
+    <span class="op" aria-hidden="true">+</span>
+    <div class="tile disc" aria-live="polite"><img id="im" alt=""><div class="dbody"><div class="tags" id="tags"></div><h3 id="dn"></h3><p id="dd"></p><dl><dt>Para</dt><dd id="dfor"></dd><dt>Llevá</dt><dd id="dbr"></dd></dl></div></div>
+    <span class="op" aria-hidden="true">=</span>
+    <div class="tile res"><div><p>Tu plan mensual</p><div class="pr">290 <small>Bs</small></div><p style="margin-top:10px">También semanal (120 Bs), trimestral (750 Bs) y anual (2200 Bs).</p></div><a href="../../planes.html" id="go">Ver todos los planes <span class="arr"></span></a></div>
+  </div>
+  <p class="note rv" data-d=".2"><b>¿Entrenás en más de una sede?</b> El Plan Meganova suma acceso a todas las sucursales NovaFit por 350 Bs.</p>
+</div></section></main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script>
+<script src="sec.js"></script>
+<script>
+const { D, IMG, esc, ARROW } = MK;
+document.querySelectorAll('.arr').forEach(a => a.outerHTML = ARROW);
+const ds = D.disciplines, pk = document.getElementById('picker'), im = document.getElementById('im');
+pk.innerHTML = ds.map((d, i) => `<button class="chip" aria-pressed="false" data-i="${i}">${esc(d.n)}</button>`).join('');
+function pick(i) {
+  const d = ds[i];
+  pk.querySelectorAll('.chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
+  im.classList.add('out');
+  setTimeout(() => { im.src = IMG(d.img); im.onload = () => im.classList.remove('out'); }, 250);
+  document.getElementById('dn').textContent = d.n; document.getElementById('dd').textContent = d.d;
+  document.getElementById('tags').innerHTML = d.focus.map(f => `<span>${esc(f)}</span>`).join('');
+  document.getElementById('dfor').textContent = d.for; document.getElementById('dbr').textContent = d.bring;
+}
+pk.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(+b.dataset.i); });
+pick(0); im.classList.remove('out');
+</script>
+</body></html>

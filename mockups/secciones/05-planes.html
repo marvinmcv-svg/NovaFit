@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Sección 05 · Planes · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="sec.css">
+<style>
+.pl{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.box{border-radius:28px;background:#131313;box-shadow:inset 0 0 0 1px #ffffff10;padding:clamp(22px,3vw,40px)}
+.lab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.rng{position:relative;margin:8px 0 6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--gold) var(--p),#ffffff1a var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--gold) var(--p),#ffffff1a var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0008,0 0 0 6px #f6b50040}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0008}
+input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+.ticks{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#6f6d66}
+.ticks span.on{color:var(--ink)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;padding:18px 20px;border-radius:18px;background:#0e0e0e;box-shadow:inset 0 0 0 1px #ffffff10;cursor:pointer}
+.sw b{display:block;font-size:16px}.sw small{color:var(--mute);font-size:13px}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.tg{position:relative;width:52px;height:30px;border-radius:999px;background:#2a2a2a;flex:none;transition:background .3s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .4s var(--ease)}
+.sw input:checked+.tg{background:var(--gold)}.sw input:checked+.tg::after{transform:translateX(22px)}
+.sw input:focus-visible+.tg{outline:2px solid var(--gold);outline-offset:3px}
+.out{background:var(--gold);color:#0a0a0a;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.out .nm{font-size:18px;font-weight:800}
+.out .big{font-size:clamp(64px,7vw,112px);font-weight:800;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.out .big small{font-size:22px;letter-spacing:0;margin-left:6px}
+.out .per{font-size:15px;font-weight:700;color:#3d2e00;margin-top:10px}
+.out .save{display:inline-flex;margin-top:14px;padding:6px 12px;border-radius:999px;background:#0a0a0a;color:var(--gold);font-size:13px;font-weight:800}
+.out .save:empty{display:none}
+.out ul{margin:0;padding:0;list-style:none;font-size:14px;font-weight:600;display:grid;gap:6px}
+.out li::before{content:"";display:inline-block;width:12px;height:7px;border-left:2.5px solid #0a0a0a;border-bottom:2.5px solid #0a0a0a;rotate:-45deg;margin:0 10px 3px 2px}
+.out .b{width:100%}
+.fine2{margin-top:14px;font-size:13px;color:#77756d}
+@media(max-width:900px){.pl{grid-template-columns:1fr}.ticks span{font-size:10px}.ticks span:not(.on){font-size:0}.ticks span:not(.on)::before{content:"·";font-size:16px}}
+</style></head>
+<body data-mock="5" data-set="secciones">
+<main><div class="ctx"></div>
+<section class="sec" aria-labelledby="t"><div class="sec-in">
+  <div class="head rv"><div><h2 class="h2" id="t">Armá tu plan, <em>mirá cuánto ahorrás.</em></h2>
+    <p class="lead">Mientras más tiempo, menos pagás por día. Y si venís con amigos, pagan menos todos.</p></div>
+    <a class="lnk" href="../../planes.html">Todos los planes <span class="arr"></span></a></div>
+  <div class="pl rv" data-d=".1">
+    <div class="box">
+      <p class="lab" id="durL">¿Por cuánto tiempo?</p>
+      <div class="rng"><input type="range" id="dur" min="0" max="6" step="1" value="3" aria-labelledby="durL"></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="opts" role="group" aria-label="¿Con quién venís?" id="who">
+        <button class="chip" data-w="0" aria-pressed="true">Voy solo</button>
+        <button class="chip" data-w="1" aria-pressed="false">Con 1 amigo</button>
+        <button class="chip" data-w="2" aria-pressed="false">Con 2 amigos</button>
+      </div>
+      <label class="sw"><span><b>Todas las sedes</b><small>Plan Meganova: entrená en cualquier sucursal NovaFit</small></span><input type="checkbox" id="mega"><span class="tg" aria-hidden="true"></span></label>
+    </div>
+    <div class="box out" aria-live="polite">
+      <div><div class="nm" id="nm">Mensual</div><div class="big"><span id="pr">290</span><small>Bs</small></div><div class="per" id="per"></div><div class="save" id="save"></div></div>
+      <ul id="inc"></ul>
+      <a class="b b-ink" id="go" target="_blank" rel="noopener">Quiero este plan</a>
+    </div>
+  </div>
+  <p class="fine2 rv">Precios publicados de Premium Doble Vía. Pueden variar según la sucursal y las promociones vigentes.</p>
+</div></section></main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script>
+<script src="sec.js"></script>
+<script>
+const { D, wa, ARROW, reduce } = MK;
+document.querySelectorAll('.arr').forEach(a => a.outerHTML = ARROW);
+const solo = D.plans.solo, days = [1, 7, 15, 30, 90, 180, 365], M = solo.find(p => p.n === 'Mensual').p;
+const dur = document.getElementById('dur'), mega = document.getElementById('mega');
+document.getElementById('ticks').innerHTML = solo.map(p => `<span>${p.n}</span>`).join('');
+let who = 0, shown = 290;
+function tween(to) { const el = document.getElementById('pr'); if (reduce) { el.textContent = to; shown = to; return; } const from = shown, t0 = performance.now(); shown = to;
+  (function f(t) { const k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e).toLocaleString('es'); if (k < 1) requestAnimationFrame(f); })(t0); }
+function render() {
+  const forced = mega.checked || who > 0;
+  if (forced) dur.value = 3;
+  dur.disabled = forced;
+  const i = +dur.value, plan = solo[i];
+  dur.style.setProperty('--p', (i / 6 * 100) + '%');
+  document.querySelectorAll('#ticks span').forEach((s, j) => s.classList.toggle('on', j === i));
+  let name = plan.n, price = plan.p, per = '', save = '', inc = ['Aparatos', 'Cardio', 'Una disciplina a elección'];
+  if (mega.checked) { name = D.plans.meganova.n; price = D.plans.meganova.p; inc.push('Acceso a todas las sucursales'); }
+  else if (who) { const g = D.plans.group[who - 1]; name = g.n; price = g.p; per = `Por persona, inscribiéndose ${who + 1} personas`; save = `Cada uno ahorra ${M - price} Bs al mes`; }
+  if (!per) per = i === 0 ? '1 ingreso al día' : `≈ ${(price / days[i]).toFixed(1).replace('.', ',')} Bs por día`;
+  if (!who && !mega.checked && i > 3) save = `Ahorrás ${(M * days[i] / 30 - price).toLocaleString('es')} Bs frente a pagar mes a mes`;
+  if (i === 0 && !forced) inc = ['1 ingreso al día'];
+  document.getElementById('nm').textContent = name; tween(price);
+  document.getElementById('per').textContent = per; document.getElementById('save').textContent = save;
+  document.getElementById('inc').innerHTML = inc.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('go').href = wa(D.mainWa, `¡Hola! Me interesa el ${name}${who ? ` (${who + 1} personas)` : ''} de ${price} Bs. ¿Cómo me inscribo?`);
+}
+dur.addEventListener('input', render); mega.addEventListener('change', () => { if (mega.checked) { who = 0; document.querySelectorAll('#who .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.w === '0')); } render(); });
+document.getElementById('who').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; who = +b.dataset.w; if (who) mega.checked = false; document.querySelectorAll('#who .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render(); });
+render();
+</script>
+</body></html>
