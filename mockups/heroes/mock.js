@@ -41,6 +41,7 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="mk-nav${light ? '
 const n = +document.body.dataset.mock, T = 10, pad = x => String(x).padStart(2, '0');
 const SETS = {
   heroes: ['01-oro', '02-tablero', '03-indice', '04-columnas', '05-linterna', '06-anillos', '07-pase', '08-elastico', '09-bento', '10-duotono'],
+  marca: ['01-credencial', '02-app', '03-redes', '04-valla', '05-senaletica', '06-merch', '07-papeleria', '08-pantalla', '09-sistema', '10-campana'],
   secciones: ['01-dia', '02-incluye', '03-buscador', '04-horas', '05-planes', '06-sedes', '07-comunidad', '08-chat', '09-preguntas', '10-cierre']
 };
 const files = SETS[document.body.dataset.set || 'heroes'];

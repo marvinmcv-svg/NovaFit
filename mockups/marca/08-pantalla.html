@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Marca 08 · Pantalla · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="marca.css">
+<style>
+.room{position:relative;border-radius:24px;padding:clamp(20px,4vw,56px);background:radial-gradient(70% 70% at 50% 40%,#1d1b17,#0c0c0c 75%)}
+.tv{position:relative;margin:0 auto;max-width:1100px;padding:10px;border-radius:14px;background:#050505;box-shadow:0 40px 90px -30px #000,0 0 0 1px #ffffff14,0 0 160px #f6b50014}
+.scr{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#0a0a0a;display:grid;grid-template-columns:1.1fr 1.2fr 1fr;grid-template-rows:1fr auto;font-size:1cqw}
+.col{padding:3.2em 3em;display:flex;flex-direction:column;gap:1.6em;min-height:0;min-width:0;overflow:hidden}
+.c1{background:var(--gold);color:#0a0a0a;justify-content:space-between}
+.c1 .lock{font-size:3.2em}
+.clk{font-size:7.6em;font-weight:900;letter-spacing:-.05em;line-height:.8;font-variant-numeric:tabular-nums}
+.clk small{display:block;font-size:.15em;letter-spacing:.02em;font-weight:800;margin-top:.8em}
+.now{border-top:.25em solid #0a0a0a;padding-top:1.2em}
+.now small{font-size:1.15em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5a4400}
+.now b{display:block;font-size:3.4em;font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:.15em}
+.now span{font-size:1.4em;font-weight:700}
+.c2 h3,.c3 h3{font-size:1.2em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8b8b84}
+.nx{display:flex;flex-direction:column}
+.nx div{display:grid;grid-template-columns:5.4em 1fr auto;align-items:center;gap:1.2em;padding:1.1em 0;border-top:1px solid #ffffff12}
+.nx div:first-child{border:0}
+.nx time{font-size:2em;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.nx b{font-size:1.8em;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx em{font-style:normal;font-size:1.1em;font-weight:800;padding:.4em .9em;border-radius:99px;background:#1d1d1d;color:#bbb}
+.nx em.live{background:var(--green);color:#03140a}
+.st div{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.7em 0;border-top:1px solid #ffffff12;font-size:1.35em;font-weight:800;white-space:nowrap}
+.st div:first-child{border:0}
+.st span{display:flex;align-items:center;gap:.6em;font-size:.8em;font-weight:700;color:#a9a79f}
+.sl{position:relative;flex:1;border-radius:1em;overflow:hidden;min-height:0}
+.sl>div{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.sl>div.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.sl b{position:absolute;left:1em;bottom:.9em;right:1em;font-size:2.2em;font-weight:900;font-style:italic;font-stretch:110%;line-height:.9;text-transform:uppercase;text-shadow:0 2px 20px #000}
+.sl b span{color:var(--gold)}
+.tick{grid-column:1/-1;background:#111;border-top:1px solid #ffffff10;overflow:hidden;white-space:nowrap;padding:1em 0;font-size:1.35em;font-weight:800}
+.tick div{display:inline-block;animation:tk 40s linear infinite;padding-left:100%}
+.tick span{margin:0 2em;color:#ddd}.tick span i{font-style:normal;color:var(--gold)}
+@keyframes tk{to{transform:translateX(-100%)}}
+.stand{width:28%;height:18px;margin:0 auto;background:linear-gradient(#222,#111);border-radius:0 0 8px 8px}
+@media(max-width:900px){
+ .tv{max-width:360px}
+ .scr{aspect-ratio:9/16;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;font-size:1.9cqw}
+ .c1{flex-direction:row;align-items:end;padding:3em}.c1 .lock{display:none}.clk{font-size:7em}.now{border:0;padding:0;text-align:right}.now b{font-size:2.8em}
+ .c2{padding:2.4em 3em 0}.c3{padding:1.6em 3em 2em}.st{display:none}.nx div{padding:.8em 0}
+}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none;padding-left:2em}}
+</style></head>
+<body data-mock="8" data-set="marca">
+<main class="bd">
+  <header class="bd-h in"><h1>La pantalla <em>de recepción.</em></h1><p>Lo que el socio busca al entrar: la hora, la clase que empieza y qué sedes están abiertas. Todo en vivo con los horarios reales; en celular se ve como el tótem vertical.</p></header>
+  <div class="stage room in" style="animation-delay:.1s">
+    <div class="tv"><div class="scr cq">
+      <div class="col c1"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span><div class="clk" id="clk">05:00<small id="dt">Lunes</small></div><div class="now"><small id="nl">Empieza pronto</small><b id="nn">Zumba</b><span id="nt">17:00 – 18:00 · Salón 1</span></div></div>
+      <div class="col c2"><h3>Próximas clases</h3><div class="nx" id="nx"></div></div>
+      <div class="col c3"><h3>Sedes ahora</h3><div class="st" id="st"></div><div class="sl" id="sl">
+        <div class="on"><img src="../../assets/img/athlete-pullup.jpg" alt=""><b>05:00.<span>Sin excusas.</span></b></div>
+        <div><img src="../../assets/img/team.jpg" alt=""><b>Preguntá por<span>el Plan Meganova.</span></b></div>
+        <div><img src="../../assets/img/coach-pink.jpg" alt=""><b>Tu disciplina<span>ya está incluida.</span></b></div>
+      </div></div>
+      <div class="tick"><div id="tk"></div></div>
+    </div></div><div class="stand"></div>
+  </div>
+</main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script><script src="marca.js"></script>
+<script>
+const { D, now, toMin, classes, isOpen, today, esc } = MK;
+const DN = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+function draw() { const t = now();
+  document.getElementById('clk').firstChild.nodeValue = `${String(t.h).padStart(2, '0')}:${String(t.m).padStart(2, '0')}`;
+  document.getElementById('dt').textContent = `${DN[t.day]} · Premium Doble Vía`;
+  const all = classes(); const live = all.filter(c => toMin(c.a) <= t.min && t.min < toMin(c.b)); const next = all.filter(c => toMin(c.a) > t.min);
+  const hero = live[0] || next[0];
+  if (hero) { document.getElementById('nl').textContent = live[0] ? 'En curso' : 'Empieza pronto'; document.getElementById('nn').textContent = hero.n.split(' /')[0]; document.getElementById('nt').textContent = `${hero.a} – ${hero.b} · Salón 1`; }
+  else { document.getElementById('nl').textContent = 'Clases'; document.getElementById('nn').textContent = 'Mañana 05:30'; document.getElementById('nt').textContent = 'Aparatos y cardio abiertos'; }
+  const list = [...live, ...next].slice(0, 6); const show = list.length ? list : all.slice(0, 6);
+  document.getElementById('nx').innerHTML = show.map(c => { const l = live.includes(c); return `<div><time>${c.a}</time><b>${esc(c.n.split(' /')[0])}</b><em class="${l ? 'live' : ''}">${l ? 'Ahora' : list.length ? 'Hoy' : 'Mañana'}</em></div>`; }).join('');
+  document.getElementById('st').innerHTML = D.branches.filter(b => b.hours).map(b => { const o = isOpen(b, t), r = today(b, t); return `<div>${esc(b.name.replace('Premium ', ''))}<span><i class="dot ${o ? 'on' : ''}"></i>${o ? 'hasta ' + r[3] : r ? 'abre ' + r[2] : 'cerrada'}</span></div>`; }).join('');
+}
+draw(); setInterval(draw, 20000);
+const sl = [...document.querySelectorAll('#sl>div')]; let i = 0; if (!MK.reduce) setInterval(() => { sl[i].classList.remove('on'); i = (i + 1) % sl.length; sl[i].classList.add('on'); }, 5000);
+const tk = D.socials.map(s => `<span><i>${s.net}</i> @${esc(s.handle.replace(/\s/g, '').toLowerCase())}</span>`).join('') + `<span><i>WhatsApp</i> +591 7788 0898</span><span><i>Entrená</i> con clase.</span>`;
+document.getElementById('tk').innerHTML = tk + tk;
+</script>
+</body></html>

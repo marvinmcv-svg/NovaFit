@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Marca 07 · Papelería · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="marca.css">
+<style>
+.desk{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(70% 60% at 40% 40%,#2a2722,#141310 70%);aspect-ratio:16/10}
+.desk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(8deg,#ffffff03 0 3px,transparent 3px 9px)}
+.o{position:absolute;box-shadow:0 2.2cqw 3.4cqw -1.4cqw #000c,0 .3cqw .6cqw #0006;transition:transform .9s var(--ease)}
+.desk:hover .o{transform:translate(var(--hx,0),var(--hy,0)) rotate(var(--hr,0deg))}
+.lh{left:6%;top:7%;width:34%;aspect-ratio:.707;background:#f7f4ec;color:#0a0a0a;rotate:-4deg;padding:3.2cqw 3cqw;display:flex;flex-direction:column;--hx:-1%;--hy:-1%;--hr:-2deg}
+.lh .lock{font-size:2.6cqw}
+.lh .to{margin-top:3.2cqw;font-size:.95cqw;line-height:1.6;color:#333}
+.lh .ln{margin-top:2cqw;display:flex;flex-direction:column;gap:.9cqw}
+.lh .ln i{height:.35cqw;background:#ddd8cb;border-radius:9px}
+.lh .ln i:nth-child(4n){width:62%}
+.lh .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:1.2cqw;border-top:.25cqw solid var(--gold);font-size:.8cqw;font-weight:700;color:#555}
+.env{left:30%;bottom:8%;width:38%;aspect-ratio:2.2;background:#0d0d0d;rotate:3deg;overflow:hidden;--hx:0;--hy:2%;--hr:1deg}
+.env::after{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:#151515;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .lock{position:absolute;left:5%;bottom:12%;font-size:2.4cqw;z-index:1}
+.env .stp{position:absolute;right:5%;top:10%;width:9%;aspect-ratio:.8;background:var(--gold);z-index:1;mask:radial-gradient(circle at 50% 50%,#000 40%,transparent 41%) -.3cqw -.3cqw/1.2cqw 1.2cqw,linear-gradient(#000,#000) content-box;padding:.4cqw}
+.bc{width:23%;aspect-ratio:1.75;padding:1.6cqw;display:flex;flex-direction:column;justify-content:space-between;border-radius:.5cqw}
+.bc1{right:8%;top:10%;background:#0d0d0d;rotate:8deg;--hx:1%;--hy:-1%;--hr:4deg}
+.bc1 .lock{font-size:2.6cqw}
+.bc1 small{font-size:.8cqw;color:#aaa;font-weight:700}
+.bc2{right:14%;top:36%;background:var(--gold);color:#0a0a0a;rotate:-6deg;--hx:2%;--hy:1%;--hr:-9deg}
+.bc2 b{font-size:1.6cqw;font-weight:900;letter-spacing:-.02em;line-height:1}
+.bc2 b small{display:block;font-size:.85cqw;font-weight:700;margin-top:.4cqw;letter-spacing:0}
+.bc2 ul{list-style:none;margin:0;padding:0;font-size:.78cqw;font-weight:700;line-height:1.55}
+.bc2 .row{display:flex;justify-content:space-between;align-items:end}
+.bc2 .qr{width:4.4cqw;height:4.4cqw;color:#0a0a0a}
+.rc{right:4%;bottom:6%;width:15%;aspect-ratio:.42;background:#fbfaf6;color:#0a0a0a;rotate:-2deg;padding:1.4cqw 1.2cqw;font-size:.78cqw;font-family:ui-monospace,Menlo,monospace;display:flex;flex-direction:column;gap:.5cqw;--hx:1%;--hy:2%;--hr:1deg;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/1cqw 100%}
+.rc .lock{font-family:Archivo,sans-serif;font-size:1.6cqw;align-self:center;margin-bottom:.6cqw}
+.rc div{display:flex;justify-content:space-between}
+.rc hr{border:0;border-top:.15cqw dashed #999;margin:.4cqw 0;width:100%}
+.rc .tt{font-weight:800;font-size:.95cqw}
+.rc p{margin:auto 0 0;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:.8cqw}
+.pen{left:58%;top:18%;width:1.1%;height:42%;border-radius:99px;background:linear-gradient(90deg,#111,#3a3a3a,#111);rotate:28deg}
+.pen::before{content:"";position:absolute;top:-1%;left:0;right:0;height:16%;border-radius:99px 99px 0 0;background:var(--gold)}
+.note{max-width:1240px;margin:18px auto 0;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute)}
+.note b{color:var(--ink)}
+@media(max-width:900px){.desk{aspect-ratio:.72}
+.lh{left:5%;top:3%;width:58%;padding:5cqw}.lh .lock{font-size:5cqw}.lh .to{font-size:1.9cqw}.lh .ft{font-size:1.6cqw}
+.bc{width:44%;padding:3cqw;border-radius:1cqw}.bc1{right:4%;top:6%}.bc1 .lock{font-size:4.4cqw}.bc1 small{font-size:1.6cqw}
+.bc2{right:6%;top:30%}.bc2 b{font-size:3.2cqw}.bc2 b small{font-size:1.7cqw}.bc2 ul{font-size:1.6cqw}.bc2 .qr{width:8.6cqw;height:8.6cqw}
+.env{left:6%;bottom:5%;width:62%}.env .lock{font-size:4.4cqw}
+.rc{right:5%;bottom:4%;width:28%;padding:2.6cqw 2.2cqw;font-size:1.5cqw}.rc .lock{font-size:3cqw}.rc .tt{font-size:1.8cqw}.rc p{font-size:1.5cqw}
+.pen{left:64%;top:52%;height:22%;width:1.8%}}
+</style></head>
+<body data-mock="7" data-set="marca">
+<main class="bd">
+  <header class="bd-h in"><h1>Papelería <em>con presencia.</em></h1><p>Hoja membretada, sobre, tarjetas de coach y comprobante de pago. Negro, dorado y papel cálido: la misma marca de la puerta hasta el recibo.</p></header>
+  <div class="stage desk cq in" style="animation-delay:.1s">
+    <div class="o lh"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span>
+      <div class="to">Santa Cruz de la Sierra, <span id="fd">diciembre de 2026</span><br><br><b>Estimado socio:</b></div>
+      <div class="ln"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ft"><span>novafit.marvinmcv.workers.dev</span><span>WhatsApp +591 7788 0898</span></div></div>
+    <div class="o env"><span class="lock"><b>NOVAFIT</b><em>PREMIUM</em></span><span class="stp"></span></div>
+    <span class="o pen"></span>
+    <div class="o bc bc1"><span class="lock"><b>NOVAFIT</b><em>PREMIUM</em></span><small>Entrená con clase.</small></div>
+    <div class="o bc bc2"><b>Coach de sala<small>Premium Doble Vía</small></b><div class="row"><ul><li>+591 7788 0898</li><li>@novafit.premium</li><li>Doble Vía La Guardia, 3er anillo</li></ul><span class="qr" data-qr="wa" data-label="QR al WhatsApp de NovaFit"></span></div></div>
+    <div class="o rc"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span><div><span>Comprobante</span><span>#004821</span></div><div><span id="rd">27/12/2026</span><span>Doble Vía</span></div><hr><div><span>Plan mensual</span><span>290,00</span></div><div><span>Disciplina</span><span>incl.</span></div><hr><div class="tt"><span>TOTAL Bs</span><span>290,00</span></div><p>¡Gracias por entrenar con nosotros!</p></div>
+  </div>
+  <div class="note"><span><b>Papel:</b> marfil 120 g para hojas, 350 g para tarjetas</span><span><b>Acabados:</b> dorado en hot stamping sobre negro</span><span><b>QR de la tarjeta:</b> abre el WhatsApp central</span></div>
+</main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script><script src="marca.js"></script>
+<script>const d = new Date(); const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+document.getElementById('fd').textContent = `${d.getDate()} de ${M[d.getMonth()]} de ${d.getFullYear()}`; document.getElementById('rd').textContent = d.toLocaleDateString('es-BO');</script>
+</body></html>

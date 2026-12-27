@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Marca 04 · Valla · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="marca.css">
+<style>
+.scene{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:linear-gradient(#0b1220 0%,#1a1f2e 55%,#2a2216 100%)}
+.scene .sky{position:absolute;inset:0;background:radial-gradient(40% 30% at 80% 18%,#ffd36b22,transparent 70%),radial-gradient(1px 1px at 20% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 60% 12%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 35% 8%,#fff5 50%,transparent 51%)}
+.city{position:absolute;left:0;right:0;bottom:16%;height:34%;background:linear-gradient(#0d0f15,#07080b);clip-path:polygon(0 40%,6% 40%,6% 18%,13% 18%,13% 46%,19% 46%,19% 8%,24% 8%,24% 36%,31% 36%,31% 22%,39% 22%,39% 52%,48% 52%,48% 30%,55% 30%,55% 0,60% 0,60% 40%,68% 40%,68% 26%,76% 26%,76% 48%,84% 48%,84% 14%,90% 14%,90% 44%,100% 44%,100% 100%,0 100%)}
+.win{position:absolute;left:0;right:0;bottom:16%;height:34%;background:radial-gradient(1.2px 2px at 21% 40%,#ffcf6a 60%,transparent),radial-gradient(1.2px 2px at 57% 30%,#ffcf6a 60%,transparent),radial-gradient(1.2px 2px at 86% 50%,#ffe9b0 60%,transparent),radial-gradient(1.2px 2px at 15% 70%,#ffe9b0 60%,transparent),radial-gradient(1.2px 2px at 64% 66%,#ffcf6a 60%,transparent);opacity:.8}
+.road{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#17171a,#0c0c0e)}
+.road::before{content:"";position:absolute;left:0;right:0;top:46%;height:3px;background:repeating-linear-gradient(90deg,#f6b50088 0 40px,transparent 40px 90px)}
+.pole{position:absolute;left:44%;bottom:12%;width:2.2%;height:30%;background:linear-gradient(90deg,#222,#3a3a3a,#1a1a1a)}
+.bb{position:absolute;left:12%;right:24%;top:10%;aspect-ratio:3.2;background:#111;padding:.8%;box-shadow:0 30px 60px -10px #000,0 0 120px #f6b50026}
+.bb::after{content:"";position:absolute;left:8%;right:8%;top:-5%;height:3%;background:repeating-linear-gradient(90deg,#2b2b2b 0 4%,transparent 4% 30%)}
+.ad{position:relative;width:100%;height:100%;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;background:var(--gold)}
+.ad>*{min-height:0;min-width:0}
+.ad{grid-template-rows:minmax(0,1fr)}
+.ad img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.2)}
+.ad .tx{padding:4% 5%;display:flex;flex-direction:column;justify-content:space-between;color:#0a0a0a}
+.ad h2{font-size:5.4cqw;font-weight:900;font-style:italic;font-stretch:112%;line-height:.84;letter-spacing:-.02em;text-transform:uppercase}
+.ad .ft{display:flex;justify-content:space-between;align-items:end;gap:4%}
+.ad .lock{font-size:3.2cqw}
+.ad .ft small{font-size:1.3cqw;font-weight:800;text-align:right;line-height:1.3}
+.glow{position:absolute;left:10%;right:22%;top:44%;height:30%;background:radial-gradient(50% 50% at 50% 0,#f6b50024,transparent 70%);pointer-events:none}
+.car{position:absolute;bottom:3%;width:9%;height:4%;border-radius:40% 40% 12% 12%;background:#0a0a0a;box-shadow:-2px 0 18px 4px #ff3b3b40}
+.car::after{content:"";position:absolute;right:-14%;top:30%;width:22%;height:30%;border-radius:50%;background:#fff6c8;box-shadow:0 0 40px 12px #fff3b066}
+.c1{left:-12%;animation:drive 9s linear infinite}.c2{left:-12%;bottom:8%;animation:drive 13s linear 4s infinite}
+@keyframes drive{to{left:112%}}
+.below{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(16px,3vw,40px);margin-top:clamp(18px,3vw,36px);align-items:stretch}
+.stop{position:relative;border-radius:18px;background:#141414;padding:16px;display:flex;justify-content:center}
+.case{width:min(100%,280px);aspect-ratio:.68;border:10px solid #2a2a2a;border-radius:6px;background:#000;position:relative;box-shadow:0 0 60px #f6b5001f,inset 0 0 0 1px #ffffff12}
+.case .ps{position:absolute;inset:0;display:flex;flex-direction:column}
+.case .ps .ph{flex:1;position:relative;overflow:hidden}
+.case .ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.case .ps .ph b{position:absolute;left:7%;bottom:6%;font-size:15cqw;font-weight:900;font-style:italic;font-stretch:112%;line-height:.84;text-transform:uppercase;color:#fff}
+.case .ps .ph b span{color:var(--gold);display:block}
+.case .ps .bt{background:var(--gold);color:#0a0a0a;padding:6% 7%;display:flex;justify-content:space-between;align-items:center;gap:6%}
+.case .lock{font-size:7cqw}
+.case .qr{width:20cqw;height:20cqw;background:#fff;padding:1.6cqw;border-radius:1.6cqw;color:#000;flex:none}
+.case::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff14 0 18%,transparent 18% 60%,#ffffff08 60% 64%,transparent 64%);pointer-events:none}
+.copy{border-radius:18px;background:#141414;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.copy h3{font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.02em}
+.vars{display:grid;gap:10px}
+.vars button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#1b1b1b;font-weight:900;font-style:italic;font-stretch:110%;text-transform:uppercase;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.01em;transition:background .3s}
+.vars button small{font-style:normal;font-stretch:100%;font-weight:700;font-size:12px;color:var(--mute);text-transform:none}
+.vars button[aria-pressed=true]{background:var(--gold);color:#0a0a0a}.vars button[aria-pressed=true] small{color:#4a3800}
+.vars button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.scene{aspect-ratio:4/5}.bb{left:4%;right:4%;top:14%}.pole{left:48%}.below{grid-template-columns:1fr}.ad h2{font-size:6cqw}.ad .lock{font-size:3.6cqw}.ad .ft small{display:none}}
+@media(prefers-reduced-motion:reduce){.car{animation:none;display:none}}
+</style></head>
+<body data-mock="4" data-set="marca">
+<main class="bd">
+  <header class="bd-h in"><h1>Vallas que <em>se leen a 60 km/h.</em></h1><p>Una idea por pieza, cinco palabras como máximo, foto en blanco y negro sobre dorado. Elegí el mensaje y mirá cómo queda en la valla y en la parada.</p></header>
+  <div class="stage">
+    <div class="scene cq in" style="animation-delay:.1s">
+      <div class="sky"></div><div class="city"></div><div class="win"></div><div class="pole"></div>
+      <div class="bb cq"><div class="ad cq"><img id="bi" src="../../assets/img/athlete-pullup.jpg" alt=""><div class="tx"><h2 id="bh">05:00.<br>Sin excusas.</h2><div class="ft"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span><small>7 sedes en Santa Cruz<br>05:00 a 23:00</small></div></div></div></div>
+      <div class="glow"></div><div class="road"></div><span class="car c1"></span><span class="car c2"></span>
+    </div>
+    <div class="below">
+      <div class="stop in" style="animation-delay:.2s"><div class="case cq"><div class="ps"><div class="ph cq"><img id="pi" src="../../assets/img/athlete-pullup.jpg" alt=""><b id="ph">05:00.<span>Sin excusas.</span></b></div><div class="bt"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span><span class="qr" data-qr="web" data-label="QR al sitio de NovaFit"></span></div></div></div></div>
+      <div class="copy in" style="animation-delay:.3s"><h3>Mensajes de la campaña</h3><div class="vars" id="vars"></div><p class="cap" style="text-align:left;margin:0">El QR del afiche lleva al sitio de NovaFit.</p></div>
+    </div>
+  </div>
+</main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script><script src="marca.js"></script>
+<script>
+const V = [['05:00.', 'Sin excusas.', 'athlete-pullup.jpg', 'Abrimos antes que el sol'], ['Entrená', 'con clase.', 'coach-white.jpg', 'El lema, a escala ciudad'], ['7 sedes.', 'Cero pretextos.', 'team.jpg', 'Cerca de tu casa o tu trabajo'], ['Tu disciplina', 'ya está incluida.', 'coach-pink.jpg', 'El plan mensual, en una línea']];
+const box = document.getElementById('vars');
+box.innerHTML = V.map((v, i) => `<button aria-pressed="${!i}" data-i="${i}">${v[0]} ${v[1]}<small>${v[3]}</small></button>`).join('');
+box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); const v = V[b.dataset.i];
+  document.getElementById('bh').innerHTML = `${v[0]}<br>${v[1]}`; document.getElementById('ph').innerHTML = `${v[0]}<span>${v[1]}</span>`;
+  ['bi', 'pi'].forEach(id => document.getElementById(id).src = MK.IMG(v[2])); });
+</script>
+</body></html>

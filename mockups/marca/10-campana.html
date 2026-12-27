@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Marca 10 · Campaña · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="marca.css">
+<style>
+.kv{position:relative;border-radius:24px;overflow:hidden;background:var(--gold);color:#0a0a0a;min-height:min(78svh,640px);display:grid;grid-template-columns:1.1fr 1fr}
+.kv .ph{position:relative;overflow:hidden}
+.kv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply}
+.kv .yr{position:absolute;right:-2%;bottom:-6%;font-size:clamp(120px,22vw,330px);font-weight:900;font-style:italic;font-stretch:120%;line-height:.75;letter-spacing:-.05em;color:#0a0a0a;mix-blend-mode:multiply;opacity:.9}
+.kv .tx{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.kv h2{font-size:clamp(44px,6vw,92px);font-weight:900;font-style:italic;font-stretch:112%;line-height:.84;letter-spacing:-.025em;text-transform:uppercase}
+.kv h2 span{display:block;-webkit-text-stroke:2px #0a0a0a;color:transparent}
+.cd{display:flex;gap:clamp(10px,1.4vw,18px)}
+.cd div{display:flex;flex-direction:column;align-items:center;min-width:clamp(58px,6vw,84px);padding:12px 8px;border-radius:14px;background:#0a0a0a;color:#fff}
+.cd b{font-size:clamp(28px,3vw,42px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.cd small{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin-top:4px;text-transform:uppercase}
+.cdl{font-size:14px;font-weight:800;margin-bottom:10px}
+.kv .ft{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.kv .lock{font-size:clamp(28px,2.6vw,38px)}
+.kv .ft .b{background:#0a0a0a;color:#fff}
+.fm{display:grid;grid-template-columns:.8fr 1fr .9fr;gap:clamp(14px,2vw,24px);margin-top:clamp(16px,2.4vw,28px);align-items:end}
+.f{display:flex;flex-direction:column;gap:10px}
+.f>small{font-size:12px;font-weight:800;color:#7c7a73}
+.story{aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;background:#0a0a0a;box-shadow:0 30px 60px -30px #000}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.6)}
+.story .bars{position:absolute;left:4%;right:4%;top:2.4%;display:flex;gap:1.4%}
+.story .bars i{flex:1;height:.6cqw;border-radius:9px;background:#ffffff55}.story .bars i:first-child{background:#fff}
+.story .in2{position:absolute;inset:0;padding:12cqw 7cqw 8cqw;display:flex;flex-direction:column;justify-content:space-between}
+.story h4{font-size:15cqw;font-weight:900;font-style:italic;font-stretch:112%;line-height:.84;text-transform:uppercase;letter-spacing:-.02em}
+.story h4 span{color:var(--gold);display:block}
+.story .stk{align-self:center;background:#fff;color:#0a0a0a;border-radius:4cqw;padding:4cqw 6cqw;text-align:center;font-size:3.6cqw;font-weight:800;box-shadow:0 2cqw 6cqw #0008}
+.story .stk b{display:block;font-size:9cqw;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.story .sw{align-self:center;font-size:3.6cqw;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.sq{aspect-ratio:1;border-radius:18px;overflow:hidden;background:#0a0a0a;padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -30px #000}
+.sq .hd{display:flex;justify-content:space-between;align-items:center}.sq .lock{font-size:6cqw}
+.sq .hd small{font-size:3.2cqw;font-weight:800;color:var(--gold)}
+.sq h4{font-size:9cqw;font-weight:900;letter-spacing:-.04em;line-height:.92}
+.sq h4 em{font-style:normal;color:var(--gold)}
+.sq ul{list-style:none;margin:0;padding:0}
+.sq li{display:flex;justify-content:space-between;padding:2.4cqw 0;border-top:1px solid #ffffff1c;font-size:4.2cqw;font-weight:800}
+.sq li span{color:var(--gold);font-variant-numeric:tabular-nums}
+.af{position:relative;padding-top:8%}
+.af .bd2{aspect-ratio:.62;background:#151515;border-radius:10px;padding:5%;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);display:flex;flex-direction:column;box-shadow:0 30px 60px -30px #000}
+.af .pp{flex:1;background:var(--gold);color:#0a0a0a;padding:12% 11%;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.af h4{font-size:13cqw;font-weight:900;font-style:italic;font-stretch:112%;line-height:.84;text-transform:uppercase;letter-spacing:-.02em}
+.af p{margin:0;font-size:4.4cqw;font-weight:800}
+.af .lock{font-size:7cqw}
+.af .row{display:flex;justify-content:space-between;align-items:end}
+.af .qr{width:20cqw;height:20cqw;background:#fff;padding:1.6cqw;border-radius:1.6cqw;color:#000}
+@media(max-width:900px){.kv{grid-template-columns:1fr}.kv .ph{min-height:300px}.fm{grid-template-columns:1fr 1fr}.af{grid-column:1/-1;max-width:320px;justify-self:center;width:100%}}
+</style></head>
+<body data-mock="10" data-set="marca">
+<main class="bd">
+  <header class="bd-h in"><h1>Campaña <em>de año nuevo.</em></h1><p>Una idea, todos los formatos: cuenta regresiva real al 1 de enero, piezas para historias, publicaciones y la vereda de cada sede. Precios del plan vigente.</p></header>
+  <div class="stage">
+    <section class="kv in" style="animation-delay:.1s">
+      <div class="ph"><img src="../../assets/img/athlete-pullup.jpg" alt=""><span class="yr" id="yr">27</span></div>
+      <div class="tx">
+        <h2 id="kh">2027 arranca<span>a las 05:00.</span></h2>
+        <div><div class="cdl" id="cdl">Faltan para el 1 de enero</div><div class="cd" id="cd"><div><b>0</b><small>días</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
+        <div class="ft"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span><a class="b b-ink" id="cta" target="_blank" rel="noopener" style="background:#0a0a0a;color:#fff">Anotate por WhatsApp</a></div>
+      </div>
+    </section>
+    <div class="fm">
+      <div class="f in" style="animation-delay:.15s"><small>Historia · 9:16</small><div class="story cq"><img src="../../assets/img/coach-white.jpg" alt=""><div class="bars"><i></i><i></i><i></i></div><div class="in2"><span class="lock"><b>NOVAFIT</b><em>PREMIUM</em></span><h4>Año nuevo,<span>misma hora.</span></h4><div class="stk">Faltan<b id="sd">5 días</b>para arrancar</div><div class="sw"><svg width="20" height="20" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="#fff" stroke-width="3"/></svg>Deslizá para anotarte</div></div></div></div>
+      <div class="f in" style="animation-delay:.22s"><small>Publicación · 1:1</small><div class="sq cq"><div class="hd"><span class="lock"><b>NOVAFIT</b><em>PREMIUM</em></span><small>ENERO 2027</small></div><h4>Elegí cuánto tiempo <em>te comprometés.</em></h4><ul id="pl"></ul></div></div>
+      <div class="f af in" style="animation-delay:.29s"><small>Caballete de vereda</small><div class="bd2"><div class="pp cq"><h4>Pasá.<br>Probá.<br>Quedate.</h4><p>Primera semana: 120 Bs con aparatos, cardio y una disciplina.</p><div class="row"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span><span class="qr" data-qr="wa" data-label="QR al WhatsApp de NovaFit"></span></div></div></div></div>
+    </div>
+  </div>
+  <p class="cap">Precios del plan semanal, mensual, trimestral y anual de Premium Doble Vía. El QR abre el WhatsApp central.</p>
+</main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script><script src="marca.js"></script>
+<script>
+const { D, wa } = MK;
+document.getElementById('pl').innerHTML = D.plans.solo.filter(p => ['Mensual', 'Trimestral', 'Semestral', 'Anual'].includes(p.n)).map(p => `<li>${p.n}<span>${p.p.toLocaleString('es-BO')} Bs</span></li>`).join('');
+document.getElementById('cta').href = wa(D.mainWa, 'Hola NovaFit, quiero arrancar el 2027 entrenando. ¿Qué plan me recomiendan?');
+const target = Date.UTC(2027, 0, 1, 4, 0, 0); // 00:00 en Santa Cruz (UTC-4)
+const cd = [...document.querySelectorAll('#cd b')];
+function tick() { let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  if (!s) { document.getElementById('cdl').textContent = 'Ya arrancó. Te esperamos.'; document.getElementById('kh').innerHTML = '2027 ya<span>arrancó.</span>'; }
+  const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+  cd.forEach((b, i) => b.textContent = i ? String(v[i]).padStart(2, '0') : v[i]);
+  document.getElementById('sd').textContent = v[0] ? `${v[0]} ${v[0] === 1 ? 'día' : 'días'}` : s ? `${v[1]} h` : '¡Hoy!'; }
+tick(); setInterval(tick, 1000);
+</script>
+</body></html>

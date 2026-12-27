@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Marca 03 · Redes · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../heroes/mock.css"><link rel="stylesheet" href="marca.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ph{width:min(100%,360px);justify-self:center;aspect-ratio:9/19.3;border-radius:15%/7%;padding:10px;background:#1a1a1a;box-shadow:0 40px 80px -30px #000,inset 0 0 0 1.5px #ffffff22}
+.s{height:100%;border-radius:12%/5.6%;overflow:hidden;background:#000;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;padding:6cqw 7cqw 2cqw;font-size:3.6cqw;font-weight:700}
+.pr{padding:3cqw 4cqw;display:grid;grid-template-columns:22cqw 1fr;gap:4cqw;align-items:center}
+.pr .ring{width:22cqw;height:22cqw;border-radius:50%;padding:.9cqw;background:conic-gradient(var(--gold),#fff3c4,var(--gold))}
+.pr .ring img{width:100%;height:100%;border-radius:50%;border:.9cqw solid #000;object-fit:cover}
+.pr dl{display:flex;justify-content:space-around;margin:0;text-align:center}
+.pr dt{font-size:4.4cqw;font-weight:800}.pr dd{margin:0;font-size:3cqw;color:#aaa}
+.bio{padding:0 4cqw;font-size:3.4cqw;line-height:1.4}
+.bio b{display:block;font-size:3.6cqw}
+.bio a{color:#9ec5ff}
+.hl{display:flex;gap:4cqw;padding:3cqw 4cqw;overflow:hidden}
+.hl span{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;font-size:2.8cqw;flex:none}
+.hl i{width:14cqw;height:14cqw;border-radius:50%;border:.6cqw solid #333;display:grid;place-items:center;background:#111;font-style:normal;font-weight:900;font-size:3.4cqw;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;margin-top:2cqw}
+.grid>*{aspect-ratio:4/5;position:relative;overflow:hidden;background:#111;container-type:inline-size}
+.grid img{width:100%;height:100%;object-fit:cover}
+.t-gold{background:var(--gold)!important;color:#0a0a0a;display:flex;flex-direction:column;justify-content:flex-end;padding:9%}
+.t-gold b{font-size:19cqw;font-weight:900;font-style:italic;font-stretch:110%;line-height:.9;letter-spacing:-.02em}
+.t-ink{display:flex;flex-direction:column;justify-content:space-between;padding:9%;color:#fff}
+.t-ink b{font-size:12cqw;font-weight:800;line-height:1.05}
+.t-ink small{font-size:8cqw;color:var(--gold);font-weight:800;letter-spacing:.1em}
+.ov{position:absolute;inset:auto 0 0;padding:8cqw;background:linear-gradient(transparent,#000c);font-size:9cqw;font-weight:800}
+.ov em{font-style:normal;color:var(--gold)}
+/* big posts */
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
+.post{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:#111;box-shadow:0 30px 60px -30px #000}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p1 img{filter:grayscale(1) contrast(1.15) brightness(.75)}
+.p1 .tx{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;justify-content:space-between}
+.p1 h3{font-size:15cqw;font-weight:900;font-style:italic;font-stretch:115%;line-height:.82;letter-spacing:-.02em;text-transform:uppercase}
+.p1 h3 span{color:var(--gold);display:block}
+.p1 .ft{display:flex;justify-content:space-between;align-items:end}
+.p1 .lock{font-size:6cqw}
+.p1 .ft small{font-size:3cqw;font-weight:700;text-align:right;color:#ddd}
+.p2{background:var(--gold);color:#0a0a0a;padding:7%;display:flex;flex-direction:column}
+.p2 .hd{display:flex;justify-content:space-between;align-items:center}
+.p2 .lock{font-size:6cqw}
+.p2 .hd small{font-size:3.2cqw;font-weight:800}
+.p2 h3{margin:6cqw 0 4cqw;font-size:10cqw;font-weight:900;letter-spacing:-.04em;line-height:.9}
+.p2 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.p2 li{display:flex;justify-content:space-between;align-items:baseline;padding:2.4cqw 0;border-top:.4cqw solid #0a0a0a;font-size:4.4cqw;font-weight:800}
+.p2 li span{font-variant-numeric:tabular-nums;font-weight:900}
+.p2 .ft{margin-top:auto;font-size:3cqw;font-weight:700}
+.p3{grid-column:1/-1;aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;background:#0f0f0f}
+.p3 .ph2{position:relative;min-height:260px}
+.p3 .tx{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.p3 h3{font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.04em;line-height:.95}
+.p3 h3 em{font-style:normal;color:var(--gold)}
+.p3 p{margin:0;color:var(--mute);font-size:14px}
+.p3 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.p3 .tags span{font-size:12px;font-weight:800;padding:6px 10px;border-radius:99px;background:#1d1d1d;color:var(--gold)}
+.lbl{font-size:12px;font-weight:800;color:#7c7a73;margin:0 0 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.p3{grid-template-columns:1fr}}
+@media(max-width:520px){.posts{grid-template-columns:1fr}}
+</style></head>
+<body data-mock="3" data-set="marca">
+<main class="bd">
+  <header class="bd-h in"><h1>En redes, <em>se nota.</em></h1><p>Un perfil que se reconoce de lejos: dorado para anuncios, blanco y negro para el entrenamiento, foto real del equipo. Plantillas para horarios, frases y disciplinas.</p></header>
+  <div class="stage wrap">
+    <div class="ph cq in" style="animation-delay:.1s"><div class="s">
+      <div class="sb"><span>novafit.premium</span><span>•••</span></div>
+      <div class="pr"><span class="ring"><img src="../../assets/img/logo.jpg" alt="Logo NovaFit"></span><dl><div><dt>612</dt><dd>posts</dd></div><div><dt>24,1 mil</dt><dd>seguidores</dd></div><div><dt>180</dt><dd>seguidos</dd></div></dl></div>
+      <div class="bio"><b>NovaFit Premium</b>La cadena de gimnasios más grande de la zona sur de Santa Cruz. 7 sedes · 05:00 a 23:00.<br><a>novafit.marvinmcv.workers.dev</a></div>
+      <div class="hl"><span><i>HOY</i>Horario</span><span><i>7</i>Sedes</span><span><i>Bs</i>Planes</span><span><i>★</i>Socios</span><span><i>EV</i>Eventos</span></div>
+      <div class="grid">
+        <div class="t-gold"><b>ENTRENÁ CON CLASE.</b></div>
+        <div><img src="../../assets/img/athlete-pullup.jpg" alt="" style="filter:grayscale(1)"></div>
+        <div class="t-ink" style="background:#151515"><small>HOY · TARDE</small><b>Zumba 17:00<br>CrossFit 18:00</b></div>
+        <div><img src="../../assets/img/team.jpg" alt=""><span class="ov"><em>Equipo</em> Doble Vía</span></div>
+        <div class="t-ink" style="background:#151515"><small>290 BS</small><b>Mensual con disciplina incluida</b></div>
+        <div><img src="../../assets/img/coach-pink.jpg" alt="" style="filter:grayscale(1)"></div>
+        <div><img src="../../assets/img/gym-floor.jpg" alt=""></div>
+        <div class="t-gold"><b>05:00. SIN EXCUSAS.</b></div>
+        <div><img src="../../assets/img/athlete-cable.jpg" alt="" style="filter:grayscale(1)"></div>
+      </div>
+    </div></div>
+    <div class="in" style="animation-delay:.22s">
+      <p class="lbl">Plantillas de publicación · 4:5</p>
+      <div class="posts">
+        <article class="post p1 cq"><img src="../../assets/img/athlete-pullup.jpg" alt=""><div class="tx"><h3>05:00.<span>Sin excusas.</span></h3><div class="ft"><span class="lock"><b>NOVAFIT</b><em>PREMIUM</em></span><small>Abrimos antes<br>que el sol.</small></div></div></article>
+        <article class="post p2 cq"><div class="hd"><span class="lock ink"><b>NOVAFIT</b><em>PREMIUM</em></span><small id="dd">HOY</small></div><h3 id="sh">Clases de la tarde.</h3><ul id="ls"></ul><div class="ft">Premium Doble Vía · Reservá por WhatsApp</div></article>
+        <article class="post p3"><div class="ph2"><img src="../../assets/img/coach-pink.jpg" alt=""></div><div class="tx"><h3 id="dn">Zumba. <em>Bailá, sudá, repetí.</em></h3><p id="dd2">Cardio al ritmo de la música.</p><div class="tags" id="tg"></div></div></article>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Cifras del perfil ilustrativas. Horarios y disciplinas reales.</p>
+</main>
+<script src="../../assets/js/data.js"></script><script src="../heroes/mock.js"></script><script src="marca.js"></script>
+<script>
+const { D, now, esc } = MK; const t = now();
+const sh = t.min < 720 ? 'Mañana' : t.min < 1140 ? 'Tarde' : 'Noche';
+const dn = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'][t.day];
+document.getElementById('dd').textContent = dn.toUpperCase();
+document.getElementById('sh').textContent = `Clases de la ${sh.toLowerCase()}.`.replace('la mañana', 'mañana').replace('Clases de mañana', 'Clases de la mañana');
+document.getElementById('ls').innerHTML = D.schedule[sh].slice(0, 5).map(r => `<li>${esc(r[0].split(' /')[0])}<span>${r[1]}</span></li>`).join('');
+const z = D.disciplines.find(d => /zumba/i.test(d.n)) || D.disciplines[0];
+document.getElementById('dd2').textContent = z.d; document.getElementById('tg').innerHTML = z.focus.map(f => `<span>${esc(f)}</span>`).join('');
+</script>
+</body></html>
