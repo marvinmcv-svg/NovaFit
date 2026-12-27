@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>10 heroes · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+.gal{padding:110px clamp(16px,4vw,56px) 80px;max-width:1400px;margin:0 auto}
+.gal h1{font-size:clamp(40px,6vw,96px);line-height:.95;font-weight:800;letter-spacing:-.045em}
+.gal h1 em{font-style:normal;color:var(--gold)}
+.gal>p{margin-top:18px;color:var(--mute);max-width:40em;font-size:17px}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);margin:56px 0 0;padding:0;list-style:none}
+.item a{display:block;text-decoration:none}
+.shots{position:relative;border-radius:18px;overflow:hidden;background:#151515;box-shadow:0 30px 60px -30px #000,0 0 0 1px #ffffff14;transition:transform .6s var(--ease)}
+.item a:hover .shots{transform:translateY(-4px)}
+.shots .d{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shots .m{position:absolute;right:14px;bottom:14px;width:24%;aspect-ratio:390/664;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 14px 30px -8px #000,0 0 0 3px #0a0a0a,0 0 0 4px #ffffff30}
+.meta{display:flex;align-items:baseline;gap:14px;margin-top:18px}
+.meta b{font-size:13px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.meta h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.item p{margin-top:6px;color:var(--mute);font-size:15px;max-width:34em}
+@media(max-width:800px){.items{grid-template-columns:1fr}.gal>p{font-size:15px}}
+</style></head>
+<body>
+<main class="gal">
+  <h1>10 heroes para <em>NovaFit Premium.</em></h1>
+  <p>Cada uno es una página real: abrila en el celu y en la compu, tocá, mové el cursor. Con las flechas de abajo pasás de uno a otro. Elegí el que más te guste (o combiná dos) y lo llevamos al sitio.</p>
+  <ul class="items" id="items"></ul>
+</main>
+<script src="../../assets/js/data.js"></script><script src="mock.js"></script>
+<script>
+const info = [
+  ['Oro', 'Póster dorado a sangre: titular gigante condensado y un mazo de fotos que se baraja solo. Pura marca.'],
+  ['Tablero', 'Tablero de salidas tipo aeropuerto con las próximas clases reales y un reloj de Santa Cruz en vivo. El titular cuenta los minutos.'],
+  ['Índice', 'Índice editorial de las siete disciplinas: el nombre activo se ensancha, cambia la foto y muestra la intensidad.'],
+  ['Columnas', 'Tres columnas de fotos que corren sin fin en direcciones opuestas. Comunidad y movimiento.'],
+  ['Linterna', 'Sala a oscuras: el cursor (o tu dedo) es una linterna que revela la foto. "La luz se prende a las 05:00."'],
+  ['Anillos', 'Mapa ilustrado de los anillos de Santa Cruz con las sedes: abiertas en vivo, dirección, cómo llegar y WhatsApp.'],
+  ['Pase', 'Tarjeta Meganova en 3D: escribís tu nombre, aparece en el pase, se da vuelta y lo pedís por WhatsApp.'],
+  ['Elástico', 'Solo tipografía: cada letra se estira y engorda cuando le acercás el cursor, como un músculo.'],
+  ['Bento', 'Mosaico de módulos vivos: foto principal, reloj y sedes abiertas, precios, disciplinas, mapa y WhatsApp.'],
+  ['Duotono', 'Cinco paneles en duotono negro y oro con trama de puntos; el activo se abre a color.']
+];
+document.getElementById('items').innerHTML = MK.files.map((f, i) => `<li class="item"><a href="${f}.html">
+  <div class="shots"><img class="d" src="shots/${f}-d.jpg" alt="" loading="lazy"><img class="m" src="shots/${f}-m.jpg" alt="" loading="lazy"></div>
+  <div class="meta"><b>${String(i + 1).padStart(2, '0')}</b><h2>${info[i][0]}</h2></div><p>${info[i][1]}</p></a></li>`).join('');
+</script>
+</body></html>

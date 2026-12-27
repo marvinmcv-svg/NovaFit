@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Mockup 07 · Pase · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+.ps{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,80px);padding:100px clamp(18px,4vw,56px) 72px;background:radial-gradient(50% 60% at 72% 50%,#2a1f05,transparent 70%),#0a0a0a;overflow:hidden}
+.ps h1{font-size:clamp(44px,5.6vw,96px);line-height:.95;font-weight:800;letter-spacing:-.045em}
+.ps h1 em{font-style:normal;color:var(--gold)}
+.ps-copy>p{margin-top:24px;color:var(--mute);font-size:17px;max-width:26em}
+.ps-copy>p b{color:var(--ink)}
+.form{display:flex;gap:10px;margin-top:32px;max-width:480px;padding:6px;border-radius:999px;background:#151515;box-shadow:inset 0 0 0 1px #ffffff1c}
+.form:focus-within{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.form input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:600 16px var(--disp);padding:0 18px;outline:none;caret-color:var(--gold)}
+.form input::placeholder{color:#77756d}
+.form .b{height:48px}
+.ps-note{margin-top:14px;font-size:13px;color:#77756d}
+.stage{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1.586;perspective:1400px}
+.pcard{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease);cursor:pointer;animation:float 6s ease-in-out infinite}
+.pcard.flip .inner{transform:rotateY(180deg)}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.face{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;justify-content:space-between;
+  background:repeating-linear-gradient(115deg,#ffffff05 0 2px,transparent 2px 5px),radial-gradient(120% 140% at 0% 0%,#2a2a2a,#0d0d0d 60%);
+  box-shadow:0 50px 80px -30px #000,inset 0 0 0 1px #f6b50066,inset 0 0 0 2px #00000080}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent calc(var(--mx,30%) - 22%),#ffffff1f var(--mx,30%),transparent calc(var(--mx,30%) + 22%));mix-blend-mode:screen}
+.back{transform:rotateY(180deg)}
+.fr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lg{display:flex;align-items:center;gap:10px}.lg img{width:clamp(34px,4vw,46px);height:auto;border-radius:50%}
+.lg span{display:flex;flex-direction:column;line-height:1}.lg b{font-weight:900;font-style:italic;font-size:clamp(14px,1.4vw,18px);font-stretch:112%}.lg em{font-style:normal;font-weight:800;font-size:9px;letter-spacing:.4em;color:var(--gold);margin-top:4px}
+.chip{width:clamp(38px,4.4vw,52px);height:auto}
+.tier{font-size:clamp(30px,4.6vw,58px);font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:1;background:linear-gradient(100deg,#b98600,#ffe18a 40%,#f6b500 60%,#b98600);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fb{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.holder small,.price small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;color:#8b8b86;text-transform:uppercase}
+.holder b{display:block;font-size:clamp(14px,1.5vw,19px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14em}
+.price{text-align:right}.price b{font-size:clamp(18px,2vw,26px);font-weight:800;letter-spacing:-.02em}
+.back h3{margin:0;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.back ul{margin:0;padding:0;list-style:none;columns:2;column-gap:20px;font-size:clamp(12px,1.2vw,14px);font-weight:600;line-height:1.9}
+.back ul li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.back p{margin:0;font-size:12px;color:#8b8b86}
+.tap{position:absolute;left:50%;bottom:-40px;translate:-50% 0;font-size:12px;font-weight:700;color:#77756d;white-space:nowrap}
+@keyframes float{50%{translate:0 -10px}}
+.ps-copy,.stage{animation:rise 1.2s var(--ease) both}.stage{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media(max-width:900px){
+  .ps{grid-template-columns:1fr;align-content:end;gap:44px;padding:96px 18px calc(24px + env(safe-area-inset-bottom))}
+  .stage{order:-1;width:100%;max-width:420px}
+  .ps h1{font-size:clamp(38px,11vw,60px)}
+  .ps-copy>p{font-size:15px;margin-top:14px}
+  .form{margin-top:20px}.form .b{padding:0 18px}
+  .ps-note{display:none}
+  .tap{bottom:-30px}
+}
+</style></head>
+<body data-mock="7">
+<main><section class="ps" aria-label="Inicio">
+  <div class="ps-copy">
+    <h1>Un pase. <em>Todas las sedes.</em></h1>
+    <p><b>Plan Meganova, 350 Bs.</b> Aparatos, cardio, una disciplina y acceso a todas las sucursales NovaFit. Entrená cerca de casa, del trabajo o donde te quede mejor.</p>
+    <form class="form" id="form"><label for="nm">Tu nombre</label><input id="nm" maxlength="22" placeholder="Tu nombre" autocomplete="given-name"><button class="b b-gold" type="submit">Quiero mi pase</button></form>
+    <p class="ps-note">Te respondemos por WhatsApp para activarlo.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="pcard" id="pcard" role="button" tabindex="0" aria-label="Dar vuelta el pase">
+      <div class="inner">
+        <div class="face front">
+          <div class="fr"><div class="lg"><img src="../../assets/img/logo.jpg" alt=""><span><b>NOVAFIT</b><em>PREMIUM</em></span></div>
+            <svg class="chip" viewBox="0 0 52 40" aria-hidden="true"><rect x="1" y="1" width="50" height="38" rx="8" fill="#d9a400" stroke="#8a6500"/><path d="M1 14h15m-15 12h15m20-12h15m-15 12h15M16 1v38m20-38v38M16 20h20" stroke="#8a6500" stroke-width="1.4" fill="none"/></svg></div>
+          <div class="tier">MEGANOVA</div>
+          <div class="fb"><div class="holder"><small>Titular</small><b id="holder">Tu nombre</b></div><div class="price"><small>Todas las sedes</small><b>350 Bs</b></div></div>
+        </div>
+        <div class="face back">
+          <h3>Válido en</h3>
+          <ul id="sedes"></ul>
+          <p>Aparatos · cardio · una disciplina incluida</p>
+        </div>
+      </div>
+    </div>
+    <span class="tap">Tocá el pase para darlo vuelta</span>
+  </div>
+</section></main>
+<script src="../../assets/js/data.js"></script><script src="mock.js"></script>
+<script>
+const { D, wa, esc, reduce, fine } = MK;
+document.getElementById('sedes').innerHTML = [...D.branches.map(b => b.name.replace('Premium ', '')), 'Nueva Doble Vía'].map(n => `<li>${esc(n)}</li>`).join('');
+const nm = document.getElementById('nm'), holder = document.getElementById('holder'), card = document.getElementById('pcard');
+nm.addEventListener('input', () => { holder.textContent = nm.value.trim() || 'Tu nombre'; card.classList.remove('flip'); });
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!nm.value.trim()) { nm.focus(); nm.placeholder = 'Primero escribí tu nombre'; return; }
+  open(wa(D.mainWa, `¡Hola! Soy ${nm.value.trim()} y quiero el Plan Meganova (350 Bs, todas las sedes).`), '_blank', 'noopener');
+});
+const flip = () => card.classList.toggle('flip');
+card.addEventListener('click', flip);
+card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+if (!reduce) {
+  const st = document.getElementById('stage');
+  const tilt = (x, y) => { card.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`; card.querySelectorAll('.face').forEach(f => f.style.setProperty('--mx', (50 + x * 90) + '%')); };
+  if (fine) { document.querySelector('.ps').addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); tilt((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); }); }
+  else { let t0 = performance.now(); (function loop(t) { const s = (t - t0) / 1000; tilt(Math.sin(s * .8) * .35, Math.cos(s * .6) * .2); requestAnimationFrame(loop); })(t0); }
+}
+</script>
+</body></html>

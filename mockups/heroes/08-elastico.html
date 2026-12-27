@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Mockup 08 · Elástico · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+.el{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:min(5vh,48px);padding:100px clamp(18px,4vw,56px) 80px;background:#0a0a0a;overflow:hidden;touch-action:pan-y}
+.el h1{margin:0;font-weight:500;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.ln{display:block;width:max-content;white-space:nowrap;transform-origin:left center;font-size:var(--fs,18vw)}
+.ln span{display:inline-block;font-variation-settings:'wdth' 62,'wght' 500}
+.ln.g{color:var(--gold)}
+.el-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;padding-top:min(3vh,28px);border-top:1px solid #ffffff1a}
+.el-foot p{max-width:30em;color:var(--mute);font-size:17px}
+.el-act{display:flex;gap:12px;flex-wrap:wrap}
+.el h1{animation:rise 1.3s var(--ease) both}.el-foot{animation:rise 1.3s .2s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@media(max-width:900px){
+  .el{justify-content:flex-end;gap:28px;padding:96px 16px calc(28px + env(safe-area-inset-bottom))}
+  .el-foot p{font-size:15px}.el-act{width:100%}.el-act .b{flex:1}
+}
+</style></head>
+<body data-mock="8">
+<main><section class="el" id="el" aria-label="Inicio">
+  <h1 aria-label="Entrená con clase."><span class="ln" aria-hidden="true">Entrená</span><span class="ln g" aria-hidden="true">con clase.</span></h1>
+  <div class="el-foot">
+    <p>Aparatos, cardio y una disciplina incluida en cada plan, en siete sucursales de la zona sur de Santa Cruz. Abrimos a las 05:00.</p>
+    <div class="el-act"><a class="b b-gold" href="../../reservar.html">Reservá tu clase</a><a class="b b-line" href="../../planes.html">Planes desde 50 Bs</a></div>
+  </div>
+</section></main>
+<script src="../../assets/js/data.js"></script><script src="mock.js"></script>
+<script>
+const { reduce, fine } = MK;
+const el = document.getElementById('el'), lines = [...document.querySelectorAll('.ln')];
+lines.forEach(l => { l.innerHTML = [...l.textContent].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join(''); });
+const letters = lines.map(l => [...l.children]);
+// size each line so its condensed state fills ~80% of the width
+function fit() {
+  const W = el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2;
+  lines.forEach(l => { l.style.setProperty('--fs', '100px'); l.style.transform = ''; letters.flat().forEach(s => s.style.fontVariationSettings = "'wdth' 62,'wght' 500");
+    const w = l.offsetWidth; l.style.setProperty('--fs', Math.min(100 * W * .8 / w, innerHeight * .34) + 'px'); l.dataset.max = W; });
+}
+let px = .5, py = .3, tx = .5, ty = .3, user = 0;
+const set = (x, y) => { const r = el.getBoundingClientRect(); tx = (x - r.left) / r.width; ty = (y - r.top) / r.height; user = performance.now(); };
+el.addEventListener('pointermove', e => set(e.clientX, e.clientY));
+el.addEventListener('touchmove', e => set(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+function frame(t) {
+  if (performance.now() - user > 2200) { const s = t / 1000; tx = .5 + .45 * Math.sin(s * .7); ty = .25 + .2 * Math.sin(s * 1.1); }
+  px += (tx - px) * .09; py += (ty - py) * .09;
+  const er = el.getBoundingClientRect();
+  lines.forEach((l, li) => {
+    const lr = l.getBoundingClientRect(), ly = (lr.top + lr.height / 2 - er.top) / er.height;
+    const vy = Math.exp(-Math.pow((py - ly) / .35, 2));
+    letters[li].forEach(s => {
+      const r = s.getBoundingClientRect(), cx = (r.left + r.width / 2 - er.left) / er.width;
+      const f = Math.exp(-Math.pow((px - cx) / .13, 2)) * (.35 + .65 * vy);
+      s.style.fontVariationSettings = `'wdth' ${(62 + 63 * f).toFixed(1)},'wght' ${(500 + 400 * f).toFixed(0)}`;
+    });
+    const w = l.offsetWidth, max = +l.dataset.max;
+    l.style.transform = w > max ? `scale(${max / w})` : '';
+  });
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', fit);
+document.fonts.ready.then(() => { fit(); if (!reduce) requestAnimationFrame(frame); });
+</script>
+</body></html>

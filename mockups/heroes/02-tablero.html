@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Mockup 02 · Tablero · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+.tb{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px);padding:110px clamp(18px,4vw,56px) 80px;background:radial-gradient(80% 60% at 20% 0%,#1c1606,transparent 60%),#0a0a0a}
+.tb-top{display:flex;align-items:end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.tb h1{font-size:clamp(40px,4.8vw,80px);line-height:.98;font-weight:800;letter-spacing:-.04em;max-width:12em;flex:1 1 560px}
+.tb h1 em{font-style:normal;color:var(--gold)}
+.tb-side{flex:0 1 24em;display:flex;flex-direction:column;gap:18px;align-items:flex-start;max-width:24em}
+.tb-side p{color:var(--mute);font-size:16px}
+.tb-act{display:flex;gap:12px;flex-wrap:wrap}
+.board{border-radius:22px;background:#111;box-shadow:0 30px 60px -30px #000,inset 0 0 0 1px #ffffff12;padding:clamp(14px,2vw,26px)}
+.bh>span:first-child b{font-weight:inherit}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:0 4px 14px;margin-bottom:8px;border-bottom:1px solid #ffffff14;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.bh .clock{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;letter-spacing:.04em}
+.bh .clock b{font-variant-numeric:tabular-nums;font-size:18px;letter-spacing:.02em}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,2.4vw,40px);padding:10px 4px}
+.row+.row{border-top:1px solid #ffffff0a}
+.row.head{padding-top:2px;padding-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.1em;color:#77776f;text-transform:uppercase}
+.flap{display:flex;gap:3px}
+.flap i{position:relative;display:grid;place-items:center;width:var(--w,26px);height:var(--h,40px);border-radius:5px;background:linear-gradient(#202020 50%,#1a1a1a 50%);font-style:normal;font-weight:700;font-size:var(--f,22px);font-stretch:80%;color:#f1efe6;font-variant-numeric:tabular-nums}
+.flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0a0a0a}
+.flap i.sp{background:#161616}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.st.live{color:var(--green)}.st.next{color:var(--gold)}.st.later{color:#8a8a84}
+.st .dot{background:currentColor}
+.cls{overflow:hidden}
+@media(max-width:900px){
+  .tb{justify-content:flex-end;gap:24px;padding:120px 16px calc(28px + env(safe-area-inset-bottom))}
+  .tb h1{font-size:clamp(36px,10.5vw,60px)}
+  .tb-side p{font-size:15px}
+  .tb-act{width:100%}.tb-act .b{flex:1 1 140px;padding:0 16px}.bh>span:first-child b{display:none}
+  .board{padding:12px;border-radius:18px}
+  .flap{gap:2px}.flap i{--w:15px;--h:26px;--f:14px;border-radius:3px}
+  .row{gap:10px;padding:8px 2px}
+  .st span,.bh .sc{display:none}
+  .bh{font-size:11px}
+}
+</style></head>
+<body data-mock="2">
+<main><section class="tb" aria-label="Inicio">
+  <div class="tb-top">
+    <h1 id="h1">Tu próxima clase arranca pronto.</h1>
+    <div class="tb-side">
+      <p>Horarios de clases de Premium Doble Vía, en vivo. Elegí la tuya y reservá tu lugar por WhatsApp.</p>
+      <div class="tb-act"><a class="b b-gold" id="book" href="../../reservar.html">Reservar mi lugar</a><a class="b b-line" href="../../horarios.html">Horario completo</a></div>
+    </div>
+  </div>
+  <div class="board" role="table" aria-label="Próximas clases">
+    <div class="bh"><span><b>Próximas clases · </b>Doble Vía</span><span class="clock"><span class="dot on" id="dot"></span><span class="sc">Santa Cruz</span> <b id="clock">--:--:--</b></span></div>
+    <div class="row head" role="row"><span role="columnheader">Hora</span><span role="columnheader">Clase</span><span role="columnheader">Estado</span></div>
+    <div id="rows"></div>
+  </div>
+</section></main>
+<script src="../../assets/js/data.js"></script><script src="mock.js"></script>
+<script>
+const { D, now, toMin, upcoming, wa, esc, reduce } = MK;
+const small = matchMedia('(max-width:900px)').matches;
+const W = small ? 11 : 19, CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:/';
+const fit = s => { s = s.toUpperCase(); return (s.length > W ? s.slice(0, W) : s).padEnd(W, ' '); };
+function flap(text, el, delay) {
+  el.innerHTML = [...text].map(c => `<i class="${c === ' ' ? 'sp' : ''}">${c === ' ' ? '' : c}</i>`).join('');
+  if (reduce) return;
+  [...el.children].forEach((t, i) => {
+    const target = text[i]; if (target === ' ') return;
+    let k = 0; const steps = 6 + Math.floor(Math.random() * 8);
+    setTimeout(function spin() { t.textContent = k < steps ? CH[Math.random() * CH.length | 0] : target; if (k++ < steps) setTimeout(spin, 55); }, delay + i * 28);
+  });
+}
+function render() {
+  const list = upcoming(5), n = now().min;
+  document.getElementById('rows').innerHTML = list.map((c, i) => {
+    const st = c.live ? ['live', 'En curso'] : c.tomorrow ? ['later', 'Mañana'] : i === list.findIndex(x => !x.live) ? ['next', 'Próxima'] : ['later', 'Hoy'];
+    return `<div class="row" role="row"><span class="flap tab" role="cell" aria-label="${c.a}"></span><span class="flap cls" role="cell" aria-label="${esc(c.n)}"></span><span class="st ${st[0]}" role="cell"><i class="dot"></i><span>${st[1]}</span></span></div>`;
+  }).join('');
+  [...document.querySelectorAll('#rows .row')].forEach((r, i) => { const f = r.querySelectorAll('.flap'); flap(list[i].a, f[0], 200 + i * 120); flap(fit(list[i].n), f[1], 320 + i * 120); });
+  const first = list.find(c => !c.live && !c.tomorrow), cur = list.find(c => c.live);
+  let h;
+  if (cur && !first) h = `Hay una clase de <em>${esc(cur.n)}</em> en curso ahora.`;
+  else if (first) { const d = toMin(first.a) - n; h = d <= 90 ? `Tu próxima clase arranca en <em>${d} min</em>.` : `Tu próxima clase es a las <em>${first.a}</em>.`; }
+  else h = `Mañana arrancamos con <em>${esc(list[0].n)}</em> a las ${list[0].a}.`;
+  document.getElementById('h1').innerHTML = h;
+  const target = first || cur || list[0];
+  const wd = D.branches.find(b => b.id === 'doble-via');
+  document.getElementById('book').href = wa(wd.wa, `¡Hola! Quiero reservar un lugar en ${target.n} de las ${target.a} en Premium Doble Vía.`);
+}
+render(); setInterval(render, 60000);
+setInterval(() => { const t = now(); document.getElementById('clock').textContent = [t.h, t.m, t.s].map(x => String(x).padStart(2, '0')).join(':'); }, 1000);
+</script>
+</body></html>

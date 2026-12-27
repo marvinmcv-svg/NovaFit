@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Mockup 03 · Índice · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+.ix{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,88px);align-items:center;padding:104px clamp(18px,4vw,56px) 72px;background:#0b0a08}
+.ix h1{font-size:clamp(34px,3.6vw,56px);line-height:1;font-weight:800;letter-spacing:-.035em;margin-bottom:min(4.5vh,40px)}
+.ix h1 em{font-style:normal;color:var(--gold)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff17}
+.list li{border-bottom:1px solid #ffffff17}
+.it{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:min(1.25vh,12px) 0;cursor:pointer;color:#6f6c64;transition:color .5s var(--ease)}
+.it .nm{font-size:min(3.3vw,5.6vh);font-weight:800;line-height:1.08;letter-spacing:-.03em;font-stretch:75%;transition:font-stretch .7s var(--ease),color .5s}
+.it.on{color:var(--ink)}.it.on .nm{font-stretch:125%}
+.it:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.bars{display:flex;gap:4px;align-items:end;flex:none}
+.bars i{width:5px;border-radius:2px;background:#ffffff1c;transition:background .4s}
+.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:12px}.bars i:nth-child(3){height:16px}.bars i:nth-child(4){height:20px}.bars i:nth-child(5){height:24px}
+.it.on .bars i.f{background:var(--gold)}
+.ix-cta{display:flex;align-items:center;gap:22px;margin-top:min(4.5vh,40px);flex-wrap:wrap}
+.ix-cta p{color:var(--mute);font-size:15px;max-width:22em}
+.frame{position:relative;height:min(76vh,700px);aspect-ratio:3/4;justify-self:end;border-radius:24px;overflow:hidden;background:#151515;box-shadow:0 40px 70px -35px #000}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .8s var(--ease),transform 1.6s var(--ease)}
+.frame img.on{opacity:1;transform:scale(1)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#000000c0)}
+.cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.cap p{font-size:14px;color:#ddd;max-width:20em;line-height:1.45}
+.cap a{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.cap a svg{width:16px;height:16px}
+@media(max-width:900px){
+  .ix{grid-template-columns:1fr;align-content:end;gap:18px;padding:84px 0 calc(24px + env(safe-area-inset-bottom))}
+  .ix>*{padding-inline:18px}
+  .frame{order:-1;width:auto;height:44svh;aspect-ratio:auto;justify-self:stretch;margin-inline:18px;padding:0;border-radius:20px}
+  .ix h1{font-size:clamp(30px,8.6vw,44px);margin-bottom:16px}
+  .list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border:0;margin-inline:-18px;padding:0 18px;scrollbar-width:none}
+  .list::-webkit-scrollbar{display:none}
+  .list li{border:0;scroll-snap-align:start;flex:none}
+  .it{padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px #ffffff24;gap:10px}
+  .it .nm{font-size:16px;font-stretch:100%!important;letter-spacing:-.01em}
+  .it.on{background:var(--ink);color:#0a0a0a}
+  .bars{display:none}
+  .ix-cta{margin-top:18px}.ix-cta p{display:none}.ix-cta .b{flex:1}
+  .cap p{display:none}
+}
+</style></head>
+<body data-mock="3">
+<main><section class="ix" aria-label="Inicio">
+  <div>
+    <h1>Siete formas de <em>entrenar con clase.</em></h1>
+    <ul class="list" id="list"></ul>
+    <div class="ix-cta"><a class="b b-gold" id="book" href="../../reservar.html">Reservá tu clase</a><p>Cada plan incluye aparatos, cardio y una disciplina a elección.</p></div>
+  </div>
+  <div class="frame" id="frame" aria-live="polite"><div class="cap"><p id="desc"></p><a id="go" href="../../disciplinas.html">Ver horarios <span id="arr"></span></a></div></div>
+</section></main>
+<script src="../../assets/js/data.js"></script><script src="mock.js"></script>
+<script>
+const { D, IMG, ARROW, esc, reduce, fine } = MK;
+document.getElementById('arr').outerHTML = ARROW;
+const ds = D.disciplines, list = document.getElementById('list'), frame = document.getElementById('frame');
+list.innerHTML = ds.map((d, i) => `<li><button class="it" data-i="${i}" aria-pressed="false"><span class="nm">${esc(d.n)}</span><span class="bars" aria-label="Intensidad ${d.lvl} de 5">${[1,2,3,4,5].map(k => `<i class="${k <= d.lvl ? 'f' : ''}"></i>`).join('')}</span></button></li>`).join('');
+frame.insertAdjacentHTML('afterbegin', ds.map(d => `<img src="${IMG(d.img)}" alt="">`).join(''));
+const btns = [...list.querySelectorAll('.it')], imgs = [...frame.querySelectorAll('img')];
+let cur = -1, timer, held = false;
+function pick(i, user) {
+  cur = i; const d = ds[i];
+  btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
+  imgs.forEach((m, j) => m.classList.toggle('on', j === i));
+  document.getElementById('desc').textContent = d.long ? d.long.split('. ')[0] + '.' : '';
+  document.getElementById('go').href = '../../disciplinas.html#' + d.id;
+  document.getElementById('go').firstChild.textContent = 'Ver horarios ';
+  if (user && matchMedia('(max-width:900px)').matches) btns[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+btns.forEach((b, i) => {
+  b.addEventListener('click', () => { held = true; pick(i, true); });
+  if (fine) b.addEventListener('pointerenter', () => { held = true; pick(i); });
+});
+list.addEventListener('pointerleave', () => { held = false; });
+pick(0);
+if (!reduce) timer = setInterval(() => { if (!held) pick((cur + 1) % ds.length, true); }, 3200);
+</script>
+</body></html>

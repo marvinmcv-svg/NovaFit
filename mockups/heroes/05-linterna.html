@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Mockup 05 · Linterna · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+.lt{--x:60%;--y:40%;--img:url(../../assets/img/interior.jpg);position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:110px clamp(18px,4vw,56px) 80px;overflow:hidden;background:#050505;isolation:isolate;cursor:crosshair}
+.lt-l{position:absolute;inset:-2%;z-index:-2;background:var(--img) center/cover no-repeat}
+.lt-base{filter:grayscale(1) brightness(.16) contrast(1.2)}
+.lt-lit{z-index:-1;filter:saturate(1.15) contrast(1.05);-webkit-mask-image:radial-gradient(circle var(--r,min(30vw,340px)) at var(--x) var(--y),#000 0%,#000c 35%,transparent 72%);mask-image:radial-gradient(circle var(--r,min(30vw,340px)) at var(--x) var(--y),#000 0%,#000c 35%,transparent 72%)}
+.lt-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lt-fade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#050505a0,transparent 30%,transparent 50%,#050505e8 100%)}
+.lt-copy{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px 64px;width:100%}
+.lt h1{font-size:clamp(48px,7.4vw,128px);line-height:.92;font-weight:800;letter-spacing:-.045em;max-width:9em}
+.lt h1 em{font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums}
+.lt-side{max-width:22em;display:flex;flex-direction:column;gap:22px}
+.lt-side p{color:#c9c9c4;font-size:16px}
+.lt-hint{position:absolute;top:96px;right:clamp(18px,4vw,56px);display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#8b8b86;letter-spacing:.04em}
+.lt-hint svg{width:16px;height:16px}
+.lt h1,.lt-side{animation:rise 1.3s var(--ease) both}.lt-side{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media(max-width:900px){
+  .lt{--img:url(../../assets/img/team.jpg);padding:0 18px calc(28px + env(safe-area-inset-bottom));cursor:auto}
+  .lt-lit{--r:62vw}
+  .lt-copy{grid-template-columns:1fr;gap:18px}
+  .lt h1{font-size:clamp(44px,13.4vw,76px)}
+  .lt-side p{font-size:15px}.lt-side .b{width:100%}
+  .lt-hint{display:none}
+}
+</style></head>
+<body data-mock="5">
+<main><section class="lt" id="lt" aria-label="Inicio">
+  <div class="lt-l lt-base" aria-hidden="true"></div><div class="lt-l lt-lit" aria-hidden="true"></div>
+  <div class="lt-fade"></div><div class="lt-grain"></div>
+  <p class="lt-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.6-6.4-2.1 2.1M8.7 15.3l-2.1 2.1m0-11.4 2.1 2.1m6.6 6.6 2.1 2.1"/></svg>Mové el cursor</p>
+  <div class="lt-copy">
+    <h1>La luz se prende a las <em>05:00</em>.</h1>
+    <div class="lt-side">
+      <p id="sub">Abrimos de lunes a viernes de 05:00 a 23:00 en las siete sucursales de la zona sur. Elegí tu hora y vení a entrenar.</p>
+      <a class="b b-gold" href="../../reservar.html">Reservá tu clase</a>
+    </div>
+  </div>
+</section></main>
+<script src="../../assets/js/data.js"></script><script src="mock.js"></script>
+<script>
+const { openCount, withHours, reduce, fine } = MK;
+const el = document.getElementById('lt');
+const o = openCount();
+if (o) document.getElementById('sub').textContent = `Ahora mismo hay ${o} de ${withHours().length} sucursales con las luces prendidas. Abrimos de lunes a viernes de 05:00 a 23:00. Elegí tu hora y vení a entrenar.`;
+let tx = 60, ty = 40, x = 60, y = 40, user = 0;
+const move = (cx, cy) => { const r = el.getBoundingClientRect(); tx = (cx - r.left) / r.width * 100; ty = (cy - r.top) / r.height * 100; user = performance.now(); };
+el.addEventListener('pointermove', e => move(e.clientX, e.clientY));
+el.addEventListener('touchmove', e => move(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+function tick(t) {
+  if (performance.now() - user > 2500) { const s = t / 1000; tx = 52 + 26 * Math.sin(s * .55); ty = (fine ? 38 : 32) + 14 * Math.sin(s * .9); }
+  x += (tx - x) * .08; y += (ty - y) * .08;
+  el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%');
+  requestAnimationFrame(tick);
+}
+if (!reduce) requestAnimationFrame(tick);
+</script>
+</body></html>

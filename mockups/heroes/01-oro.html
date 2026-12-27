@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Mockup 01 · Oro · NovaFit Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+.oro{position:relative;min-height:100svh;background:var(--gold);color:#0a0a0a;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5vw;padding:110px clamp(18px,4vw,56px) 72px;overflow:hidden;isolation:isolate}
+.oro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 85% 40%,#ffd34d,transparent 70%)}
+.oro h1{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;font-size:min(20vh,12vw);letter-spacing:-.005em}
+.oro .l{display:block;overflow:hidden;padding-top:.04em}
+.oro .l>span{display:block;animation:up 1.2s var(--ease) both}
+.oro .l:nth-child(2)>span{animation-delay:.08s}.oro .l:nth-child(3)>span{animation-delay:.16s}
+.oro h1 i{font-style:normal;color:#fff}
+@keyframes up{from{transform:translateY(105%)}}
+.oro-foot{display:flex;align-items:center;flex-wrap:wrap;gap:20px 32px;margin-top:40px;animation:fade 1s .5s var(--ease) both}
+.oro-foot p{max-width:27em;font-size:17px;line-height:1.5;color:#1d1a10}
+.oro-act{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.oro-link{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;font-size:15px}
+.oro-link svg{width:18px;height:18px;transition:transform .4s var(--ease)}.oro-link:hover svg{transform:translateX(4px)}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+.deck{position:relative;width:min(28vw,380px);aspect-ratio:3/4.4;max-height:72vh;cursor:pointer;animation:fade 1.2s .25s var(--ease) both;-webkit-tap-highlight-color:transparent}
+.card{position:absolute;inset:0;margin:0;border-radius:26px;overflow:hidden;background:#111;box-shadow:0 30px 50px -24px #4a3500;transition:transform 1s var(--ease),opacity .6s}
+.card img{width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000000b0)}
+.card figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;color:#fff;display:flex;justify-content:space-between;align-items:end}
+.card b{font-size:clamp(20px,1.7vw,26px);font-weight:800;letter-spacing:-.02em}
+.card small{font-size:12px;font-weight:700;color:var(--gold)}
+@media(max-width:900px){
+  .oro{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-items:stretch;gap:22px;padding:92px 18px calc(24px + env(safe-area-inset-bottom))}
+  .oro-copy{display:contents}
+  .oro h1{font-size:19.5vw;order:1}.oro .l:nth-child(2),.oro .l:nth-child(3){display:inline-block}
+  .deck{order:2;width:auto;height:100%;max-height:none;min-height:220px;aspect-ratio:3/4.4;justify-self:center}
+  .oro-foot{order:3;margin:0;gap:16px}.oro-foot p{font-size:15px}
+  .oro-act{width:100%;justify-content:space-between}.card small{display:none}.oro-act .b{flex:1}
+}
+</style></head>
+<body data-mock="1" data-nav="light">
+<main>
+<section class="oro" aria-label="Inicio">
+  <div class="oro-copy">
+    <h1 aria-label="Entrená con clase."><span class="l"><span>Entrená</span></span> <span class="l"><span>con</span></span> <span class="l"><span>clase<i>.</i></span></span></h1>
+    <div class="oro-foot">
+      <p>Siete sucursales en la zona sur de Santa Cruz. Aparatos, cardio y una disciplina incluida en cada plan.</p>
+      <div class="oro-act"><a class="b b-ink" href="../../reservar.html">Reservá tu clase</a><a class="oro-link" href="../../planes.html">Desde 50 Bs <span id="arr"></span></a></div>
+    </div>
+  </div>
+  <div class="deck" id="deck" role="button" tabindex="0" aria-label="Ver la siguiente disciplina"></div>
+</section>
+</main>
+<script src="../../assets/js/data.js"></script><script src="mock.js"></script>
+<script>
+const { D, IMG, ARROW, reduce } = MK;
+document.getElementById('arr').outerHTML = ARROW;
+const picks = ['zumba', 'crossfit', 'bailoterapia', 'calistenia', 'boxeo', 'funcional'].map(id => D.disciplines.find(d => d.id === id));
+const deck = document.getElementById('deck');
+deck.innerHTML = picks.map(d => `<figure class="card"><img src="${IMG(d.img)}" alt=""><figcaption><b>${d.n}</b><small>Ver horarios</small></figcaption></figure>`).join('');
+let order = [...deck.children];
+const pos = ['translate(0,0) rotate(0)', 'translate(9%,2%) rotate(6deg) scale(.95)', 'translate(-9%,4%) rotate(-7deg) scale(.9)'];
+function layout() { order.forEach((c, i) => { c.style.zIndex = 10 - i; c.style.transform = pos[Math.min(i, 2)]; c.style.opacity = i < 3 ? 1 : 0; }); }
+layout();
+let t;
+function next() {
+  const f = order[0]; f.style.transform = 'translate(-125%,-6%) rotate(-22deg)';
+  setTimeout(() => { order.push(order.shift()); layout(); }, 420);
+  clearTimeout(t); if (!reduce) t = setTimeout(next, 3600);
+}
+deck.addEventListener('click', next);
+deck.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+if (!reduce) t = setTimeout(next, 3000);
+</script>
+</body></html>
